@@ -7394,7 +7394,7 @@ function sdMsgFor(e, type) {
     const hi = "ሰላም " + first + " 🙏\n\n";
     if (type === "reminder") return hi + "ኣብ ዕዮ ሰንበት ትምህርቲ " + cls + " " + (rec && rec.date ? "ኣብ " + date : "ኣብዚ ሰንበት") + " ክትሕግዙ ከም ዝተመደብኩም ብሕያውነት ነዘኻኽረኩም። ምሳና ብምግልጋልኩም የቐንየልና! ክትመጹ እንተዘይኽኢልኩም፡ ንምትሕልላፍ ክንሰናዳእ ቀዲምኩም ኣፍልጡና።\n\nበረኸት 💙";
     if (type === "info") return hi + "ንመዛግብቲ ሰንበት ትምህርትና ንዓርእስቲ " + e.child + " (" + cls + ") ኣሐዲስና ኣለና። ትኽክለኛ ቁጽሪ ተሌፎንኩምን ኣድራሻ ገዛኹምን ከተረጋግጹልና ትኽእሉ ዲኹም? የቐንየልና!\n\nበረኸት 💙";
-    return hi + "የቐንየልና፤ ጎይታ የሱስ ይባርኽኩም። ኣብ ዝኾነ ግዜ እንዳ መጻኹም ውን ክትተሓጋገዝኩ እንተደሊኹም ካኣ ብዘይ ስክፍታ ሕበሩና።";
+    return "ሰላም እንዳ " + first + " 🙏 ወለዲ ናይ " + e.child + "\n\nሎሚ ከም ሓገዝቲ ወለዲ ምሳና ስለዝወዓልኩም ጎይታ የሱስ ይባርኽኩም። ኣብ ዝኾነ ግዜ እንዳ መጻኹም ውን ክትተሓጋገዝኩ እንተደሊኹም ካኣ ብዘይ ስክፍታ ሕበሩና።";
   }
   if (type === "reminder") return "Hello " + first + " 🙏\n\nA friendly reminder that you are scheduled to help in " + cls + " Sunday School on " + date + ". Thank you for serving with us! If you can't make it, please let us know early so we can arrange a swap.\n\nBlessings 💙";
   if (type === "info") return "Hello " + first + " 🙏\n\nWe are updating our Sunday School records for " + e.child + " (" + cls + "). Could you please confirm your best phone number and home address with us? Thank you!\n\nBlessings 💙";
