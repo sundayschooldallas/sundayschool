@@ -7546,11 +7546,11 @@ async function sdDrawCard(cv, text, grade, mood) {
   ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.font = "34px " + FONT;
   [[90, 80], [980, 90], [1000, 420], [60, 520], [980, H - 330], [70, H - 90], [520, H - 60]].forEach(p => ctx.fillText("✦", p[0], p[1]));
   ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
-  ctx.font = "900 64px " + FONT; ctx.fillText(vL("Sunday School", "ሰንበት ትምህርቲ"), W / 2, 130);
+  ctx.font = "900 64px " + FONT; ctx.fillText("Sunday School", W / 2, 130);
   const now = getMockNow(), days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   ctx.font = "700 40px " + FONT; ctx.fillStyle = RED ? "#fecaca" : "#ffe08a";
   const daysTi = ["ሰንበት","ሰኑይ","ሰሉስ","ረቡዕ","ሓሙስ","ዓርቢ","ቀዳም"];
-  ctx.fillText((grade ? vL("Grade ", "ክፍሊ ") + grade + " · " : "") + vL(days[now.getDay()], daysTi[now.getDay()]) + ", " + mons[now.getMonth()] + " " + now.getDate(), W / 2, 200);
+  ctx.fillText((grade ? vL("Grade " + grade, grade + "ይ ክፍሊ") + " · " : "") + vL(days[now.getDay()], daysTi[now.getDay()]) + ", " + mons[now.getMonth()] + " " + now.getDate(), W / 2, 200);
   ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
   ctx.fillStyle = "#ffffff"; sdRoundRect(ctx, M, cardTop, W - 2 * M, cardH, 44); ctx.fill();
   ctx.shadowColor = "transparent";
@@ -7564,7 +7564,7 @@ async function sdDrawCard(cv, text, grade, mood) {
     it.lines.forEach(l => { y += it.lh; ctx.fillText(l, M + PAD, y - (it.lh - (it.head ? 50 : 42)) / 2 - 6); });
   });
   ctx.textAlign = "center"; ctx.fillStyle = "#ffffff"; ctx.font = "800 38px " + FONT;
-  ctx.fillText(RED ? vL("🙏 With love and respect from our Sunday School family", "🙏 ብፍቕርን ብኽብሪን ካብ ስድራቤት ሰንበት ትምህርትና") : vL("💙 With love from our Sunday School family", "💙 ብፍቕሪ ካብ ስድራቤት ሰንበት ትምህርትና"), W / 2, H - 80);
+  ctx.fillText(RED ? "🙏 With love and respect from our Sunday School family" : "💙 With love from our Sunday School family", W / 2, H - 80);
 }
 function cvBlob(id) { return new Promise(res => document.getElementById(id).toBlob(res, "image/png")); }
 async function cvShare(id) {
