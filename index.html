@@ -4437,7 +4437,34 @@ async function parsePdfFile(file) {
       allLines.push(line);
     });
   }
+  const structured = parseStructuredPlanLines(allLines);
+  if (structured.length >= 5) return structured;
   return parseWeeksFromLines(allLines);
+}
+
+// Reads the layout this app's own "Download Lesson Plan (PDF)" produces:
+// Week N - Topic / scripture / Focus: / Objective: / Activity: / Discussion:
+function parseStructuredPlanLines(lines) {
+  const weeks = []; let cur = null, field = null, quarter = "";
+  const labels = { "focus:": "focus", "objective:": "objective", "activity:": "activity", "discussion:": "discussion" };
+  const push = () => { if (cur) weeks.push(cur); cur = null; field = null; };
+  lines.forEach(raw => {
+    const line = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!line) return;
+    if (/Sunday School Lesson Plan\s+Page\s+\d+$/i.test(line) || /Lesson Plan \| Ministry use/i.test(line)) return;
+    let m = line.match(/^(Quarter\s*\d+[^(]*?|Q\d:[^(]*?)\s*(\(Weeks?[^)]*\))?$/i);
+    if (m && /^(quarter|q\d)/i.test(line) && !cur) { quarter = m[1].trim(); return; }
+    if (m && /^quarter\s*\d/i.test(line)) { push(); quarter = m[1].trim(); return; }
+    m = line.match(/^Week\s+(\d+)\s*[-\u2013\u2014]\s*(.+)$/i);
+    if (m) { push(); cur = { week: parseInt(m[1], 10), quarter, topic: m[2].trim(), scripture: "", focus: "", objective: "", activity: "", discussion: "" }; field = "scripture"; return; }
+    if (!cur) return;
+    const lm = line.match(/^(Focus:|Objective:|Activity:|Discussion:)\s*(.*)$/i);
+    if (lm) { field = labels[lm[1].toLowerCase()]; cur[field] = lm[2].trim(); return; }
+    if (field) cur[field] = (cur[field] ? cur[field] + " " : "") + line;
+  });
+  push();
+  const seen = new Set();
+  return weeks.filter(w => w.week >= 1 && w.week <= 52 && !seen.has(w.week) && seen.add(w.week)).sort((a, b) => a.week - b.week);
 }
 
 async function handleLessonPlanFileUpload(grade) {
@@ -4512,7 +4539,7 @@ function lpUploadField(grade, idx, key, label, value, isTextarea) {
 async function commitLessonPlanUpload(grade) {
   const weeks = pendingUploadWeeksByGrade[grade];
   if (!weeks) return;
-  const ok = await modalConfirm("This replaces Grade " + grade + "'s entire lesson plan with the " + weeks.length + " week(s) parsed from your file.", { title: "Save uploaded plan to Grade " + grade + "?", danger: true, okLabel: "Save All" });
+  const ok = await modalConfirm("This replaces Grade " + grade + "'s entire lesson plan with the " + weeks.length + " week(s) parsed from your file." + (weeks.length < 40 && getLessonPlanForGrade(grade).length >= 40 ? " WARNING: your file only has " + weeks.length + " weeks but the current plan has " + getLessonPlanForGrade(grade).length + ". You will lose weeks. Tap Cancel unless that is what you want." : ""), { title: "Save uploaded plan to Grade " + grade + "?", danger: true, okLabel: "Save All" });
   if (!ok) return;
   const finalWeeks = weeks.map((w, idx) => ({
     week: w.week,
@@ -4672,7 +4699,7 @@ function spPdfLoadLib() {
     document.head.appendChild(s);
   });
 }
-function spPdfClean(t) { return String(t == null ? "" : t).replace(/[^\x20-\x7E -ÿ]/g, "").replace(/\s+/g, " ").trim(); }
+function spPdfClean(t) { return String(t == null ? "" : t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\x7E -ÿ]/g, "").replace(/\s+/g, " ").trim(); }
 function spPdfRow(r) {
   const kid = String(r.childName || "").trim().toLowerCase();
   const rows = (typeof childrenSheetData !== "undefined" ? childrenSheetData : []);
