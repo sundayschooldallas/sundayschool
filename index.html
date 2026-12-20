@@ -1550,10 +1550,10 @@ async function deleteLessonPlanWeek(grade, week) {
 }
 
 async function saveLessonPlanBulk(grade, weeksArray) {
-  await fetch(SHEET_URL, {
-    method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({ type: "saveLessonPlanBulk", grade: grade, weeks: weeksArray })
-  }).catch(() => {});
+  const r = await postIncRead({ type: "saveLessonPlanBulk", grade: grade, weeks: weeksArray });
+  if (r.readable && r.data && r.data.ok) showToast("✅ Saved " + r.data.count + " week(s) for Grade " + grade + " to the sheet.");
+  else if (r.readable) showToast("⚠️ Sheet did not confirm the save: " + String(r.raw).slice(0, 80) + " — redeploy Code.gs as a New version.");
+  else showToast("⚠️ Could not confirm the save. Check your internet, then reload and check the plan.");
   lessonPlansData[String(grade)] = weeksArray.slice().sort((a,b) => a.week - b.week);
 }
 
