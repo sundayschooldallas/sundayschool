@@ -1605,8 +1605,8 @@ function renderTodaysLessonCard(grade) {
         <div style="font-size:13px;font-weight:700;color:#a5f3fc;margin-bottom:8px;">${today.scripture || ""}</div>
         ${today.focus ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Focus:</b> ${today.focus}</div>` : ""}
         ${today.objective ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Objective:</b> ${today.objective}</div>` : ""}
-        ${today.activity ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
-        ${today.discussion ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
+        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
+        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
       </div>
     </div>`;
 }
@@ -1619,217 +1619,526 @@ function buildLessonTemplateWeek(week, quarter, topic, scripture, focus, objecti
   return { week, quarter, topic, scripture, focus, objective, activity, discussion };
 }
 const GRADE7_LESSON_TEMPLATE = [
-  buildLessonTemplateWeek(1,"Q1: God's Love for Us","Introduction: God's Love","1 John 4:9-10","God's love demonstrated through Jesus",
-    "Students will be able to explain, in their own words, how sending Jesus proves God's love for us.",
-    "Icebreaker: 'Show me love' — students list ways people show love, then compare to how God showed love by sending Jesus.",
-    "How is God's love different from human love? Why did God have to send Jesus specifically?"),
-  buildLessonTemplateWeek(2,"Q1: God's Love for Us","God's Sacrifice","John 3:16","Jesus' death as the ultimate act of love",
-    "Students will understand John 3:16 as the summary of the Gospel and be able to recite it.",
-    "Memory verse challenge in pairs; unpack each phrase of John 3:16 on the whiteboard together.",
-    "What does 'whoever believes' mean? Who is included in 'the world'?"),
-  buildLessonTemplateWeek(3,"Q1: God's Love for Us","Love in Action","1 John 3:16-17","Loving others sacrificially",
-    "Students will identify a practical way to sacrificially love someone this week.",
-    "Case-study role play: a classmate needs help — what does sacrificial love look like in that moment?",
-    "What's the difference between loving in word and loving in action?"),
-  buildLessonTemplateWeek(4,"Q1: God's Love for Us","What Is Agape Love?","1 Corinthians 13","Characteristics of true love",
-    "Students will list at least 5 characteristics of agape love from 1 Corinthians 13.",
-    "Read 1 Corinthians 13 aloud, replacing 'love' with each student's own name to self-check.",
-    "Which characteristic of love is hardest for you personally? Why?"),
-  buildLessonTemplateWeek(5,"Q1: God's Love for Us","Loving God & Neighbor","Matthew 22:36-40","The greatest commandments",
-    "Students will connect loving God with loving others as two inseparable commands.",
-    "Draw two overlapping circles labeled 'Love God' and 'Love Others' and fill in examples in the overlap.",
-    "Why do you think Jesus said all the Law and Prophets hang on these two commands?"),
-  buildLessonTemplateWeek(6,"Q1: God's Love for Us","God's Love Is Constant","Romans 8:35-39","Nothing separates us from His love",
-    "Students will name the list of things Paul says cannot separate us from God's love.",
-    "'Can this separate us?' quick-fire game using Paul's list plus modern examples (a bad grade, a mistake, etc).",
-    "Has there been a time you felt far from God's love? What brought you back?"),
-  buildLessonTemplateWeek(7,"Q1: God's Love for Us","Abiding in Christ's Love","John 15:9-12","Obedience and love",
-    "Students will explain how obedience is connected to remaining in God's love.",
-    "Vine and branches diagram — students draw themselves as a branch and label what 'abiding' looks like day to day.",
-    "What commands of Jesus are hardest to obey, and why do you think He gives them anyway?"),
-  buildLessonTemplateWeek(8,"Q1: God's Love for Us","Love and the Holy Spirit","Romans 5:5","Spirit pours out God's love",
-    "Students will describe the Holy Spirit's role in helping us feel and share God's love.",
-    "Guided reflection/quiet time: ask the Spirit to make God's love 'real' before sharing in small groups.",
-    "How do you experience the Holy Spirit's presence in your daily life?"),
-  buildLessonTemplateWeek(9,"Q1: God's Love for Us","Love vs. Law","Galatians 5:22-23","Fruit of the Spirit",
-    "Students will memorize the fruit of the Spirit and identify one they want to grow in.",
-    "Fruit basket activity — each student picks a paper fruit representing one fruit of the Spirit to focus on this month.",
-    "Which fruit of the Spirit do you see growing in you already? Which needs the most work?"),
-  buildLessonTemplateWeek(10,"Q1: God's Love for Us","Forgiveness and Love","1 John 1:9","Confession and restoration",
-    "Students will understand confession as the pathway back into close fellowship with God.",
-    "Anonymous 'confession box' — write a struggle on paper (not shared aloud), then pray together over the box.",
-    "Why is it sometimes hard to admit we did something wrong, even to God?"),
-  buildLessonTemplateWeek(11,"Q1: God's Love for Us","God's Love in the Old Testament","Psalm 103:12","God's mercy and compassion",
-    "Students will find examples of God's mercy toward Israel despite their failures.",
-    "Timeline activity: mark moments of Israel's disobedience and God's mercy side by side on a shared timeline.",
-    "How far is 'as far as the east is from the west'? What does that image tell you about forgiveness?"),
-  buildLessonTemplateWeek(12,"Q1: God's Love for Us","Living Water","John 4:5-14","Jesus satisfies our deepest needs",
-    "Students will contrast temporary satisfaction with the lasting satisfaction Jesus offers.",
-    "Object lesson with a cup of water that keeps 'running out' vs. a sealed bottle representing living water.",
-    "What are people around you thirsting for that only Jesus can truly satisfy?"),
-  buildLessonTemplateWeek(13,"Q1: God's Love for Us","Review & Activity","Mixed","Quarter 1 review and celebration",
-    "Students will recall and connect the major themes of Quarter 1 — God's love for us.",
-    "Review game (Jeopardy-style or relay race) covering weeks 1-12, followed by a group craft or worship activity.",
-    "Of everything we learned this quarter about God's love, what stands out to you most and why?"),
-
-  buildLessonTemplateWeek(14,"Q2: Faith - Pleasing God","What Is Faith?","Hebrews 11:1, 6","Definition and importance of faith",
-    "Students will define biblical faith and explain why it's impossible to please God without it.",
-    "Trust-fall or blindfolded-guide exercise to physically experience what trust/faith feels like.",
-    "What's the difference between faith in God and just 'positive thinking'?"),
-  buildLessonTemplateWeek(15,"Q2: Faith - Pleasing God","Created for God's Glory","Isaiah 43:7","Purpose of life",
-    "Students will articulate that they were created for God's glory, not just their own plans.",
-    "Students design a personal 'coat of arms' showing gifts/talents they can use for God's glory.",
-    "What's one talent or gift you have that could bring glory to God?"),
-  buildLessonTemplateWeek(16,"Q2: Faith - Pleasing God","God's Standard","Colossians 1:16","Living by God's principles",
-    "Students will compare living by God's standard versus the world's shifting standards.",
-    "Sort activity: cards with 'world says' vs. 'God says' statements, students sort and discuss.",
-    "Where do you feel the most pressure to follow the world's standard instead of God's?"),
-  buildLessonTemplateWeek(17,"Q2: Faith - Pleasing God","Faith vs. Works","Ephesians 2:8-10","Salvation by grace",
-    "Students will explain that salvation is a free gift, not something earned by good works.",
-    "'Earn it or receive it?' — sort everyday examples (a paycheck vs. a birthday gift) then connect to grace.",
-    "If good works don't save us, why does the Bible still say we should do them?"),
-  buildLessonTemplateWeek(18,"Q2: Faith - Pleasing God","Trusting God Daily","Proverbs 3:5-6","Dependence on God",
-    "Students will identify an area of life where they need to trust God instead of their own understanding.",
-    "Maze activity blindfolded, guided only by a partner's voice — connect to trusting God's direction.",
-    "What's one decision coming up where you need to trust God more than your own plan?"),
-  buildLessonTemplateWeek(19,"Q2: Faith - Pleasing God","Misconceptions About God","Malachi 3:6","Correcting false views",
-    "Students will identify and correct common misconceptions about who God is.",
-    "'True or false' quiz on common misconceptions about God, discussing each answer as a group.",
-    "What's a wrong idea about God you used to believe (or still wrestle with)?"),
-  buildLessonTemplateWeek(20,"Q2: Faith - Pleasing God","God's Nature","Psalm 90:1-2","Eternal, unchanging, omnipresent",
-    "Students will list attributes of God's nature (eternal, unchanging, everywhere-present).",
-    "Attribute matching game — match verses to the attribute of God they reveal.",
-    "Which attribute of God gives you the most comfort right now, and why?"),
-  buildLessonTemplateWeek(21,"Q2: Faith - Pleasing God","Head vs. Heart Belief","James 2:19","True saving faith",
-    "Students will distinguish between merely knowing facts about God and truly trusting Him.",
-    "Discussion starter: 'even the demons believe' — what makes faith more than just knowing facts?",
-    "How can you tell the difference between head-knowledge and heart-faith in your own life?"),
-  buildLessonTemplateWeek(22,"Q2: Faith - Pleasing God","Faith in Action","Daniel 6","Daniel's trust in God",
-    "Students will describe how Daniel's faith shaped his actions even under threat.",
-    "Act out or narrate the lions' den story, then discuss what gave Daniel courage to keep praying.",
-    "What's a 'lions' den' situation in your own life where your faith is being tested?"),
-  buildLessonTemplateWeek(23,"Q2: Faith - Pleasing God","Faith Under Pressure","Daniel's friends","Standing firm in trials",
-    "Students will identify strategies for standing firm in faith when facing peer pressure.",
-    "Fiery furnace story discussion, then brainstorm a list of real peer-pressure situations and faith responses.",
-    "Have you ever stood firm for your faith even when it was unpopular? What happened?"),
-  buildLessonTemplateWeek(24,"Q2: Faith - Pleasing God","Overcoming Worry","Matthew 6:25-34","Faith replaces fear",
-    "Students will practice replacing anxious thoughts with trust in God's provision.",
-    "Write a worry on a card, then physically 'trade' it for a promise card with a relevant scripture.",
-    "What do you worry about most, and what does this passage say to that worry?"),
-  buildLessonTemplateWeek(25,"Q2: Faith - Pleasing God","Walking with God","1 John 1:3","Daily fellowship",
-    "Students will commit to one practical habit of daily fellowship with God.",
-    "Build a simple 'daily walk with God' habit tracker students can start using that week.",
-    "What gets in the way of spending time with God daily, and how can you overcome it?"),
-  buildLessonTemplateWeek(26,"Q2: Faith - Pleasing God","Review & Activity","Mixed","Quarter 2 review and celebration",
-    "Students will recall and connect the major themes of Quarter 2 — faith that pleases God.",
-    "Review game covering weeks 14-25, followed by a group craft or worship activity.",
-    "What's one way your faith grew stronger this quarter?"),
-
-  buildLessonTemplateWeek(27,"Q3: Grace Changes Everything","What Is Grace?","Romans 6:23","God's undeserved favor",
-    "Students will define grace as an undeserved gift and contrast it with earning a wage.",
-    "'Wages vs. gift' object lesson using play money to illustrate earned pay versus a free gift.",
-    "Why is it hard for people to accept something they didn't earn?"),
-  buildLessonTemplateWeek(28,"Q3: Grace Changes Everything","Law vs. Grace","Romans 3:20","Law reveals sin; grace saves",
-    "Students will explain the purpose of the Law as a mirror that reveals our need for grace.",
-    "Mirror object lesson: a mirror shows dirt on your face but can't clean it — grace is the water that does.",
-    "Why does knowing the rules alone not make someone actually good?"),
-  buildLessonTemplateWeek(29,"Q3: Grace Changes Everything","Forgiveness Through Grace","2 Corinthians 5:21","Jesus took our place",
-    "Students will explain the concept of substitution — Jesus taking our sin so we could receive His righteousness.",
-    "Trade-places skit: one student 'takes the penalty' for another in a simple staged scenario.",
-    "How does knowing Jesus took your place change the way you see yourself?"),
-  buildLessonTemplateWeek(30,"Q3: Grace Changes Everything","Justified by Faith","Romans 4:5","Righteousness by belief",
-    "Students will explain justification as being declared righteous through faith, not performance.",
-    "Courtroom role-play: a 'judge' declares someone 'not guilty' though evidence says otherwise — grace in action.",
-    "How is being 'justified' different from just being 'let off the hook'?"),
-  buildLessonTemplateWeek(31,"Q3: Grace Changes Everything","New Creation","2 Corinthians 5:17","Transformation through grace",
-    "Students will identify what it means to be a 'new creation' in Christ.",
-    "Before/after collage — students create two sides showing 'old self' habits vs. 'new creation' hopes.",
-    "What's one 'old' habit or mindset you'd like grace to transform in you?"),
-  buildLessonTemplateWeek(32,"Q3: Grace Changes Everything","Grace and the Spirit","Galatians 3:2-3","Spirit-led life",
-    "Students will contrast starting the Christian life by grace with trying to finish it by self-effort.",
-    "Relay race where the second leg is done with a heavy backpack — illustrating trying to 'finish by works'.",
-    "In what area of your walk with God are you tempted to rely on your own effort instead of the Spirit?"),
-  buildLessonTemplateWeek(33,"Q3: Grace Changes Everything","Walking in the Spirit","Galatians 5:16","Feeding the spiritual nature",
-    "Students will identify practical ways to 'feed' their spiritual nature daily.",
-    "'Two wolves' style discussion — whichever nature (flesh or Spirit) you feed the most will grow.",
-    "What are you 'feeding' most right now — your flesh or your spirit? How do you know?"),
-  buildLessonTemplateWeek(34,"Q3: Grace Changes Everything","Fruitfulness in Grace","John 15:4, 8","Abiding in Christ",
-    "Students will connect abiding in Christ with bearing lasting spiritual fruit.",
-    "Revisit the vine and branches diagram from Week 7, adding what fruit has grown since then.",
-    "What fruit has God grown in you this year so far?"),
-  buildLessonTemplateWeek(35,"Q3: Grace Changes Everything","Grace vs. Flesh","Romans 7:18-19","Struggle and surrender",
-    "Students will acknowledge the ongoing struggle between wanting to do good and actually doing it.",
-    "Tug-of-war game illustrating the internal struggle Paul describes, followed by discussion.",
-    "Is it okay to still struggle with sin as a Christian? What does Paul teach us about that?"),
-  buildLessonTemplateWeek(36,"Q3: Grace Changes Everything","Victory Through Grace","Isaiah 26:3","Peace and purpose",
-    "Students will identify 'perfect peace' as a fruit of trusting God rather than circumstances.",
-    "Guided breathing/quiet reflection paired with memorizing Isaiah 26:3.",
-    "What steals your peace the most, and how can you keep your mind 'stayed on Him'?"),
-  buildLessonTemplateWeek(37,"Q3: Grace Changes Everything","Christian Liberty","Galatians 5:13","Freedom to serve",
-    "Students will explain that Christian freedom is meant to be used to serve others, not to sin.",
-    "Brainstorm: 'I'm free to... but I choose to...' — students complete the sentence with real examples.",
-    "How could someone misuse freedom in Christ? What keeps freedom from becoming an excuse?"),
-  buildLessonTemplateWeek(38,"Q3: Grace Changes Everything","Servanthood and Love","Matthew 22:37-39","Serving others in love",
-    "Students will plan one concrete act of service toward someone else this week.",
-    "Foot-washing style object lesson (or hand-washing) to illustrate humble service.",
-    "Who is someone in your life who needs you to serve them in love this week?"),
-  buildLessonTemplateWeek(39,"Q3: Grace Changes Everything","Review & Activity","Mixed","Group games, testimonies, art project",
-    "Students will recall and connect the major themes of Quarter 3 — grace changes everything.",
-    "Group games, student testimonies of grace in their own lives, and a shared art project.",
-    "Share one way grace has changed something in your life this quarter."),
-
-  buildLessonTemplateWeek(40,"Q4: Living It Out","The Armor of God","Ephesians 6:10-18","Spiritual protection",
-    "Students will name each piece of the armor of God and its purpose.",
-    "Craft/dress-up activity building a paper or cardboard 'armor of God' piece by piece.",
-    "Which piece of armor do you most need to 'put on' right now?"),
-  buildLessonTemplateWeek(41,"Q4: Living It Out","God's Promises","Jeremiah 29:11-13","Hope and future",
-    "Students will express hope for the future rooted in God's promises rather than circumstances.",
-    "Time-capsule letter — students write a letter to their future self about trusting God's plan.",
-    "What promise of God do you need to hold onto for something you're facing right now?"),
-  buildLessonTemplateWeek(42,"Q4: Living It Out","Prayer and Fellowship","1 Thessalonians 5:17","Talking with God",
-    "Students will build a habit of ongoing, conversational prayer throughout the day.",
-    "Prayer walk or prayer station rotation (praise, confession, thanksgiving, requests).",
-    "What makes it hard to 'pray without ceasing,' and what could help?"),
-  buildLessonTemplateWeek(43,"Q4: Living It Out","Serving Others","John 13:12-17","Jesus as servant",
-    "Students will identify Jesus washing feet as a model for humble service in their own life.",
-    "Re-enact or narrate the foot-washing scene, then discuss modern equivalents of that kind of humility.",
-    "What's a 'foot-washing' task you tend to avoid because it feels beneath you?"),
-  buildLessonTemplateWeek(44,"Q4: Living It Out","Evangelism and Witness","Romans 10:9","Sharing the Gospel",
-    "Students will practice sharing a simple, personal explanation of the Gospel.",
-    "Partner practice: 60-second Gospel pitch to a partner, then swap and give feedback.",
-    "Who is one person in your life you could share your faith with this month?"),
-  buildLessonTemplateWeek(45,"Q4: Living It Out","Living by the Word","Psalm 119:9-11","Scripture in daily life",
-    "Students will describe how hiding God's Word in their heart helps them resist sin.",
-    "Scripture memory relay — teams race to correctly recite/assemble a memorized verse.",
-    "What's a verse that has helped you resist temptation before?"),
-  buildLessonTemplateWeek(46,"Q4: Living It Out","Overcoming Temptation","1 Corinthians 10:13","God provides a way out",
-    "Students will identify their personal 'way out' when facing common temptations.",
-    "Scenario cards — students role-play finding the 'way out' in realistic temptation scenarios.",
-    "What's your usual 'way out' when you're tempted, and is it working?"),
-  buildLessonTemplateWeek(47,"Q4: Living It Out","Loving Difficult People","Luke 6:27-36","Radical love",
-    "Students will identify one difficult person they can choose to love and pray for this week.",
-    "Write the name of a hard-to-love person (kept private) and commit to praying for them daily.",
-    "Why does Jesus call us to love even our enemies? What does that reveal about God's heart?"),
-  buildLessonTemplateWeek(48,"Q4: Living It Out","Gratitude and Worship","Psalm 105:3-4","Seeking God joyfully",
-    "Students will practice expressing gratitude to God as an act of worship.",
-    "Gratitude jar — each student writes 3 things they're thankful for and adds them to a shared jar.",
-    "How does gratitude change the way you approach God?"),
-  buildLessonTemplateWeek(49,"Q4: Living It Out","Review of God's Love","Mixed","Recap and creative expression",
-    "Students will revisit and creatively express what they learned about God's love this year.",
-    "Creative expression station: drawing, writing, or music reflecting on God's love.",
-    "What has God's love meant to you this year?"),
-  buildLessonTemplateWeek(50,"Q4: Living It Out","Review of Faith","Mixed","Quiz, journaling, role-play",
-    "Students will revisit and reinforce what they learned about faith this year.",
-    "Quiz game, journaling prompt, and short role-plays reviewing faith lessons from Quarter 2.",
-    "How has your faith grown or changed this year?"),
-  buildLessonTemplateWeek(51,"Q4: Living It Out","Review of Grace","Mixed","Group discussion, art",
-    "Students will revisit and reinforce what they learned about grace this year.",
-    "Group discussion and an art project capturing what grace means to each student.",
-    "What would you tell someone who doesn't understand grace yet?"),
-  buildLessonTemplateWeek(52,"Q4: Living It Out","Celebration & Commitment","Mixed","Testimonies, worship, commitment cards",
-    "Students will articulate a personal commitment to continue growing in faith next year.",
-    "Testimony sharing, worship time, and signing personal commitment cards to close out the year.",
-    "What's one commitment you want to carry into next year with you?")
+{
+"week": 1,
+"quarter": "Q1: God's Love for Us",
+"topic": "Introduction: God's Love",
+"scripture": "1 John 4:9-10",
+"focus": "God acts first in love",
+"objective": "Students will explain how God acts first in love and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA friend checks on you after you disappear from the group chat.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGod's love is not only a feeling; He showed it by sending Jesus. Our security begins with what God has done, not with our popularity or performance.\n- Read 1 John 4:9-10 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God acts first in love.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nWhen a student feels invisible after not being invited, a Christian friend notices, listens, and includes them.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 4:9-10. Ask each student to complete: \"Because this passage teaches that God acts first in love, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nNotice one person who may feel overlooked and show intentional care.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 4:9-10; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 4:9-10 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about introduction: God's love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 2,
+"quarter": "Q1: God's Love for Us",
+"topic": "God's Sacrifice",
+"scripture": "John 3:16",
+"focus": "Jesus' death is the ultimate act of love",
+"objective": "Students will explain how Jesus' death is the ultimate act of love and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nSomeone gives up a valued opportunity so another person can receive help.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nBiblical love has a cost. Jesus did not merely say that He loved the world; He gave Himself so people could receive eternal life.\n- Read John 3:16 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Jesus' death is the ultimate act of love.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nGiving your seat, time, reputation, or comfort to protect and help someone who cannot repay you.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to John 3:16. Ask each student to complete: \"Because this passage teaches that Jesus' death is the ultimate act of love, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nGive up one comfort this week to meet another person's real need.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of John 3:16; pray for the real situations students named without exposing private details.",
+"discussion": "- What does John 3:16 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's sacrifice among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 3,
+"quarter": "Q1: God's Love for Us",
+"topic": "Love in Action",
+"scripture": "1 John 3:16-17",
+"focus": "Love becomes visible through sacrifice",
+"objective": "Students will explain how love becomes visible through sacrifice and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student says, 'I'm praying for you,' but ignores a classmate who has no lunch.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nCompassion must move from words to action when we have the ability to help. Wise love serves without showing off or creating dependence.\n- Read 1 John 3:16-17 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Love becomes visible through sacrifice.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nQuietly sharing supplies, tutoring a classmate, or standing beside someone being mocked.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 3:16-17. Ask each student to complete: \"Because this passage teaches that love becomes visible through sacrifice, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChoose one practical act of help and do it privately.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 3:16-17; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 3:16-17 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about love in action among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 4,
+"quarter": "Q1: God's Love for Us",
+"topic": "What Is Agape Love?",
+"scripture": "1 Corinthians 13:4-8",
+"focus": "True love reflects God's character",
+"objective": "Students will explain how true love reflects God's character and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nSocial media calls jealousy, control, and constant attention 'love.'\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nAgape love seeks another person's good. Patience, truth, humility, and endurance help students distinguish love from attraction, approval, or control.\n- Read 1 Corinthians 13:4-8 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: True love reflects God's character.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA real friend tells the truth respectfully and does not pressure you to prove loyalty.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 Corinthians 13:4-8. Ask each student to complete: \"Because this passage teaches that true love reflects God's character, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nPractice the quality from this passage that is hardest for you.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 Corinthians 13:4-8; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 Corinthians 13:4-8 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about what is Agape love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 5,
+"quarter": "Q1: God's Love for Us",
+"topic": "Loving God and Neighbor",
+"scripture": "Matthew 22:36-40",
+"focus": "The greatest commandments shape every choice",
+"objective": "Students will explain how the greatest commandments shape every choice and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student worships on Sunday but insults siblings at home.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nLove for God and love for people cannot be separated. Daily treatment of family, classmates, teachers, and strangers reveals what we value.\n- Read Matthew 22:36-40 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: The greatest commandments shape every choice.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nPut the phone away to listen fully to a parent or lonely classmate.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Matthew 22:36-40. Ask each student to complete: \"Because this passage teaches that the greatest commandments shape every choice, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nShow love to God through one specific act of love toward a neighbor.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Matthew 22:36-40; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Matthew 22:36-40 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about loving God and neighbor among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 6,
+"quarter": "Q1: God's Love for Us",
+"topic": "God's Love Is Constant",
+"scripture": "Romans 8:35-39",
+"focus": "Nothing can separate believers from God's love",
+"objective": "Students will explain how nothing can separate believers from God's love and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA bad grade or public mistake makes a teen feel like a failure.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nHardship can affect feelings, but it does not cancel God's commitment. The passage names real suffering and answers it with durable hope.\n- Read Romans 8:35-39 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Nothing can separate believers from God's love.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nAfter being cut from a team, a student grieves honestly without believing God has abandoned them.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 8:35-39. Ask each student to complete: \"Because this passage teaches that nothing can separate believers from God's love, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nWrite one fear and answer it with the truth of Romans 8.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 8:35-39; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 8:35-39 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's love is constant among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 7,
+"quarter": "Q1: God's Love for Us",
+"topic": "Abiding in Christ's Love",
+"scripture": "John 15:9-12",
+"focus": "Obedience keeps us close to Jesus' way",
+"objective": "Students will explain how obedience keeps us close to Jesus' way and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA friendship grows when both people spend time together and keep trust.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nAbiding is an ongoing relationship, not a one-time emotional moment. Jesus connects receiving His love, obeying His commands, and loving others.\n- Read John 15:9-12 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Obedience keeps us close to Jesus' way.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nBefore replying to an angry message, a student pauses and chooses a response consistent with Jesus.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to John 15:9-12. Ask each student to complete: \"Because this passage teaches that obedience keeps us close to Jesus' way, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nUse a daily five-minute prayer and Scripture habit this week.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of John 15:9-12; pray for the real situations students named without exposing private details.",
+"discussion": "- What does John 15:9-12 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about abiding in Christ's love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 8,
+"quarter": "Q1: God's Love for Us",
+"topic": "Love and the Holy Spirit",
+"scripture": "Romans 5:5",
+"focus": "The Spirit forms God's love within us",
+"objective": "Students will explain how the Spirit forms God's love within us and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nYou want to forgive, but your emotions keep pulling you back to anger.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nThe Holy Spirit enables a kind of love that willpower alone cannot sustain. Students can ask for help, then cooperate through obedient choices.\n- Read Romans 5:5 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: The Spirit forms God's love within us.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nPraying before seeing someone who hurt you and choosing calm boundaries instead of revenge.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 5:5. Ask each student to complete: \"Because this passage teaches that the Spirit forms God's love within us, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nAsk the Holy Spirit to help you love one difficult person wisely.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 5:5; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 5:5 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about love and the Holy Spirit among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 9,
+"quarter": "Q1: God's Love for Us",
+"topic": "Love and the Fruit of the Spirit",
+"scripture": "Galatians 5:22-23",
+"focus": "Spiritual growth produces visible character",
+"objective": "Students will explain how spiritual growth produces visible character and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA profile looks Christian, but comments are cruel and impatient.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nFruit grows from life connected to God. Rules can restrain behavior, but the Spirit changes motives and produces character over time.\n- Read Galatians 5:22-23 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Spiritual growth produces visible character.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nChoosing self-control in a gaming chat when everyone else is insulting opponents.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Galatians 5:22-23. Ask each student to complete: \"Because this passage teaches that spiritual growth produces visible character, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nSelect one fruit to practice and record one daily example.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Galatians 5:22-23; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Galatians 5:22-23 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about love and the fruit of the Spirit among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 10,
+"quarter": "Q1: God's Love for Us",
+"topic": "Forgiveness and Love",
+"scripture": "1 John 1:9",
+"focus": "Confession opens the way to restoration",
+"objective": "Students will explain how confession opens the way to restoration and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nYou damage something and consider blaming a sibling.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nConfession agrees with the truth, accepts responsibility, and trusts God's forgiveness. Forgiveness does not erase consequences, but it makes honest restoration possible.\n- Read 1 John 1:9 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Confession opens the way to restoration.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nAdmitting that you spread a screenshot, apologizing without excuses, and helping repair the harm.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 1:9. Ask each student to complete: \"Because this passage teaches that confession opens the way to restoration, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nMake one honest confession to God and, when appropriate, to the person harmed.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 1:9; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 1:9 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about forgiveness and love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 11,
+"quarter": "Q1: God's Love for Us",
+"topic": "God's Love in the Old Testament",
+"scripture": "Psalm 103:8-12",
+"focus": "God is merciful and compassionate",
+"objective": "Students will explain how God is merciful and compassionate and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA coach corrects a player firmly but does not define them by one mistake.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGod's mercy is patient and purposeful. Removing sin 'as far as east is from west' shows complete forgiveness, not permission to continue harm.\n- Read Psalm 103:8-12 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God is merciful and compassionate.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student accepts correction, makes amends, and stops replaying a forgiven failure.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Psalm 103:8-12. Ask each student to complete: \"Because this passage teaches that God is merciful and compassionate, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nThank God for mercy and extend patience to someone who is learning.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Psalm 103:8-12; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Psalm 103:8-12 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's love in the Old Testament among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 12,
+"quarter": "Q1: God's Love for Us",
+"topic": "Living Water",
+"scripture": "John 4:5-14",
+"focus": "Jesus satisfies our deepest need",
+"objective": "Students will explain how Jesus satisfies our deepest need and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nLikes, purchases, and attention feel good briefly but never feel like enough.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJesus speaks to spiritual thirst: the longing for worth, belonging, and life with God. Temporary substitutes promise satisfaction but require constant refilling.\n- Read John 4:5-14 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Jesus satisfies our deepest need.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nInstead of chasing approval after a breakup or rejection, a teen turns to trusted people, prayer, and truth.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to John 4:5-14. Ask each student to complete: \"Because this passage teaches that Jesus satisfies our deepest need, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nIdentify one false source of worth and replace one habit with time with God.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of John 4:5-14; pray for the real situations students named without exposing private details.",
+"discussion": "- What does John 4:5-14 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about living water among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 13,
+"quarter": "Q1: God's Love for Us",
+"topic": "Review and Love-in-Action Project",
+"scripture": "1 John 4:19",
+"focus": "We love because God first loved us",
+"objective": "Students will explain how we love because God first loved us and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nThe class plans a small service project for someone often overlooked.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nReview connects God's initiating love, Jesus' sacrifice, the Spirit's work, forgiveness, and practical service. Understanding becomes mature when it changes behavior.\n- Read 1 John 4:19 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: We love because God first loved us.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nStudents prepare encouragement cards, a care package, or a welcome plan without seeking online praise.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 4:19. Ask each student to complete: \"Because this passage teaches that we love because God first loved us, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nComplete the class project and write what it taught you about love.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 4:19; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 4:19 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review and love-in-action project among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 14,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "What Is Faith?",
+"scripture": "Hebrews 11:1, 6",
+"focus": "Faith trusts God's character and acts",
+"objective": "Students will explain how faith trusts God's character and acts and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nYou follow a reliable map before you can see the destination.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nBiblical faith is not pretending there are no questions. It relies on who God is and moves forward on what He has revealed.\n- Read Hebrews 11:1, 6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Faith trusts God's character and acts.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student prays, studies, and makes an honest decision even while the outcome is uncertain.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Hebrews 11:1, 6. Ask each student to complete: \"Because this passage teaches that faith trusts God's character and acts, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nTake one obedient step in an area where you have been delaying.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Hebrews 11:1, 6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Hebrews 11:1, 6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about what is faith among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 15,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Created for God's Glory",
+"scripture": "Isaiah 43:7",
+"focus": "Life has God-given purpose",
+"objective": "Students will explain how life has God-given purpose and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA teen measures purpose only by career, talent, or followers.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGod's glory gives every person value beyond achievement. Gifts become meaningful when used to reflect His goodness rather than build an identity from applause.\n- Read Isaiah 43:7 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Life has God-given purpose.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nUsing art, athletics, humor, or technology to serve rather than dominate attention.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Isaiah 43:7. Ask each student to complete: \"Because this passage teaches that life has God-given purpose, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nUse one strength this week to honor God and help someone.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Isaiah 43:7; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Isaiah 43:7 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about created for God's glory among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 16,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "God's Standard",
+"scripture": "Colossians 1:16",
+"focus": "Everything belongs to Christ",
+"objective": "Students will explain how everything belongs to Christ and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nFriends say, 'If everyone does it, it cannot be wrong.'\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nBecause Christ is Creator and Lord, truth is not determined by trends. His standard protects human dignity and directs creation toward its purpose.\n- Read Colossians 1:16 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Everything belongs to Christ.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nRefusing to share a humiliating video even when it would make the group laugh.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Colossians 1:16. Ask each student to complete: \"Because this passage teaches that everything belongs to Christ, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nEvaluate one popular choice by asking whether it honors Christ and people.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Colossians 1:16; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Colossians 1:16 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's standard among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 17,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Faith and Works",
+"scripture": "Ephesians 2:8-10",
+"focus": "Grace saves us and produces good works",
+"objective": "Students will explain how grace saves us and produces good works and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student tries to earn God's love by being the best volunteer.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGood works are the result of salvation, not its price. Grace removes boasting and frees believers to serve from gratitude rather than fear.\n- Read Ephesians 2:8-10 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Grace saves us and produces good works.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nHelping at church without resenting others or needing public credit.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Ephesians 2:8-10. Ask each student to complete: \"Because this passage teaches that grace saves us and produces good works, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nServe once this week and keep the act between you and God.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Ephesians 2:8-10; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Ephesians 2:8-10 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about faith and works among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 18,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Trusting God Daily",
+"scripture": "Proverbs 3:5-6",
+"focus": "Depend on God in decisions",
+"objective": "Students will explain how depend on God in decisions and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nYou must choose friends or classes without knowing every outcome.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nTrust involves prayer, wise counsel, Scripture, and humility about our limited view. It is not ignoring evidence or refusing responsibility.\n- Read Proverbs 3:5-6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Depend on God in decisions.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen seeks counsel before dating rather than letting pressure make the decision.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Proverbs 3:5-6. Ask each student to complete: \"Because this passage teaches that depend on God in decisions, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nUse the pause-pray-check-act method for one decision.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Proverbs 3:5-6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Proverbs 3:5-6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about trusting God daily among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 19,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Misconceptions About God",
+"scripture": "Malachi 3:6",
+"focus": "God's character does not shift with rumors",
+"objective": "Students will explain how God's character does not shift with rumors and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA viral clip makes a claim about Christianity without context.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nStudents often imagine God as a vending machine, distant judge, or permissive friend. Scripture corrects our projections by revealing His consistent character.\n- Read Malachi 3:6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God's character does not shift with rumors.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nChecking a claim against the passage and asking a mature believer instead of reposting it.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Malachi 3:6. Ask each student to complete: \"Because this passage teaches that God's character does not shift with rumors, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nWrite one assumption about God and test it with Scripture.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Malachi 3:6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Malachi 3:6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about misconceptions about God among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 20,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "God's Nature",
+"scripture": "Psalm 90:1-2",
+"focus": "God is eternal, present, and dependable",
+"objective": "Students will explain how God is eternal, present, and dependable and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nEverything familiar changes: schools, friendships, bodies, and plans.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGod existed before creation and remains our dwelling place across generations. His stability gives perspective without minimizing change or grief.\n- Read Psalm 90:1-2 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God is eternal, present, and dependable.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student moving schools brings fear to God and builds new routines with hope.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Psalm 90:1-2. Ask each student to complete: \"Because this passage teaches that God is eternal, present, and dependable, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nName one change and pray about it using God's unchanging character.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Psalm 90:1-2; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Psalm 90:1-2 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's nature among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 21,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Head Belief and Heart Faith",
+"scripture": "James 2:19",
+"focus": "Real faith affects allegiance and action",
+"objective": "Students will explain how real faith affects allegiance and action and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nKnowing every team statistic does not make someone a player.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nCorrect facts about God matter, but mere information is not trust. Living faith responds to God through repentance, dependence, and obedience.\n- Read James 2:19 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Real faith affects allegiance and action.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student who knows lessons about kindness stops joining cruel jokes.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to James 2:19. Ask each student to complete: \"Because this passage teaches that real faith affects allegiance and action, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nTurn one truth you know into one concrete action.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of James 2:19; pray for the real situations students named without exposing private details.",
+"discussion": "- What does James 2:19 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about head belief and heart faith among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 22,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Faith in Action: Daniel",
+"scripture": "Daniel 6",
+"focus": "Faithfulness continues under pressure",
+"objective": "Students will explain how faithfulness continues under pressure and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nRules or friends pressure you to hide prayer and convictions.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nDaniel's steady habits existed before the crisis. Courage under pressure is usually built through ordinary faithfulness long before a dramatic test.\n- Read Daniel 6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Faithfulness continues under pressure.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nKeeping respectful Christian convictions without insulting classmates who disagree.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Daniel 6. Ask each student to complete: \"Because this passage teaches that faithfulness continues under pressure, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nEstablish one small spiritual habit you can keep consistently.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Daniel 6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Daniel 6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about faith in action: Daniel among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 23,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Faith Under Pressure",
+"scripture": "Daniel 3",
+"focus": "Stand firm without becoming hostile",
+"objective": "Students will explain how stand firm without becoming hostile and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nThree friends face pressure to blend in with the crowd.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nShadrach, Meshach, and Abednego respect authority but will not worship an idol. Faithful courage can be calm, clear, and united.\n- Read Daniel 3 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Stand firm without becoming hostile.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nSaying no when friends dare you to cheat, vape, bully, or send an image.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Daniel 3. Ask each student to complete: \"Because this passage teaches that stand firm without becoming hostile, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nPractice a respectful refusal sentence with a trusted friend.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Daniel 3; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Daniel 3 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about faith under pressure among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 24,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Overcoming Worry",
+"scripture": "Matthew 6:25-34",
+"focus": "Trust God and take today's faithful step",
+"objective": "Students will explain how trust God and take today's faithful step and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA late-night spiral jumps from one assignment to a ruined future.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJesus redirects anxious attention to the Father's care and today's responsibilities. This passage supports prayer and wise action; it does not shame someone who needs adult or professional help.\n- Read Matthew 6:25-34 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Trust God and take today's faithful step.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen tells a parent about persistent anxiety, makes a study plan, and prays instead of hiding.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Matthew 6:25-34. Ask each student to complete: \"Because this passage teaches that trust God and take today's faithful step, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nName today's responsibility and one trusted adult you can contact.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Matthew 6:25-34; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Matthew 6:25-34 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about overcoming worry among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 25,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Walking with God",
+"scripture": "1 John 1:3",
+"focus": "Daily fellowship shapes daily life",
+"objective": "Students will explain how daily fellowship shapes daily life and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA relationship weakens when contact becomes occasional and one-sided.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nFellowship with God includes Scripture, prayer, worship, confession, and community. It is relationship, not a streak used to prove worth.\n- Read 1 John 1:3 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Daily fellowship shapes daily life.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nListening to a short Bible passage before opening social media each morning.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 1:3. Ask each student to complete: \"Because this passage teaches that daily fellowship shapes daily life, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nCreate a realistic seven-day fellowship plan.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 1:3; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 1:3 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about walking with God among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 26,
+"quarter": "Q2: Faith That Pleases God",
+"topic": "Review and Faith Challenge",
+"scripture": "Hebrews 11:6",
+"focus": "Faith trusts, acts, and perseveres",
+"objective": "Students will explain how faith trusts, acts, and perseveres and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nTeams solve realistic scenarios using the quarter's passages.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nReview distinguishes faith from wishful thinking and connects grace, purpose, standards, courage, worry, and daily fellowship.\n- Read Hebrews 11:6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Faith trusts, acts, and perseveres.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nStudents role-play responding to cheating, peer pressure, or uncertainty with truth and respect.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Hebrews 11:6. Ask each student to complete: \"Because this passage teaches that faith trusts, acts, and perseveres, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChoose one faith challenge and report what happened next week.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Hebrews 11:6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Hebrews 11:6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review and faith challenge among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 27,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "What Is Grace?",
+"scripture": "Romans 6:23",
+"focus": "God gives what sin cannot earn",
+"objective": "Students will explain how God gives what sin cannot earn and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA debt is paid by someone who did not owe it.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nSin earns death, while eternal life is God's gift in Christ. Grace is free to us but costly to Jesus, so it produces gratitude rather than entitlement.\n- Read Romans 6:23 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God gives what sin cannot earn.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen stops hiding failure and receives help to begin again.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 6:23. Ask each student to complete: \"Because this passage teaches that God gives what sin cannot earn, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nThank God specifically for grace and show unearned kindness.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 6:23; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 6:23 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about what is grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 28,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Law and Grace",
+"scripture": "Romans 3:20-24",
+"focus": "The law reveals; grace rescues",
+"objective": "Students will explain how the law reveals; grace rescues and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA mirror shows dirt but cannot wash a face.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGod's law exposes sin and removes excuses. It cannot make us righteous; God's grace justifies through Christ and begins transformation.\n- Read Romans 3:20-24 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: The law reveals; grace rescues.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA school consequence reveals dishonesty, while confession and support help change the pattern.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 3:20-24. Ask each student to complete: \"Because this passage teaches that the law reveals; grace rescues, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nLet one command reveal a need, then respond with confession and trust.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 3:20-24; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 3:20-24 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about law and grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 29,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Forgiveness Through Grace",
+"scripture": "2 Corinthians 5:21",
+"focus": "Jesus took our place",
+"objective": "Students will explain how Jesus took our place and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nSomeone accepts a penalty that belonged to another.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nAt the cross, Christ bears sin so believers can receive righteousness in Him. This exchange protects us from both pride and hopelessness.\n- Read 2 Corinthians 5:21 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Jesus took our place.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student who has lied refuses to say, 'I am just a liar,' and chooses truthful repair.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 2 Corinthians 5:21. Ask each student to complete: \"Because this passage teaches that Jesus took our place, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nReplace a shame label with your identity in Christ and make amends.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 2 Corinthians 5:21; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 2 Corinthians 5:21 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about forgiveness through grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 30,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Justified by Faith",
+"scripture": "Romans 4:5",
+"focus": "God declares believers righteous through faith",
+"objective": "Students will explain how God declares believers righteous through faith and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA courtroom verdict changes a person's legal standing.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJustification is God's declaration, not a claim that we have never failed. Faith rests in God's provision rather than personal religious achievement.\n- Read Romans 4:5 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God declares believers righteous through faith.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student receives correction without trying to prove they are better than everyone else.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 4:5. Ask each student to complete: \"Because this passage teaches that God declares believers righteous through faith, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nPray from acceptance in Christ, then obey from gratitude.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 4:5; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 4:5 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about justified by faith among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 31,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "New Creation",
+"scripture": "2 Corinthians 5:17",
+"focus": "Grace gives a new identity and direction",
+"objective": "Students will explain how grace gives a new identity and direction and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA changed team jersey means a new allegiance and way of playing.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nNew creation does not mean instant perfection or erased memories. In Christ, identity and direction change, and growth becomes possible through the Spirit and community.\n- Read 2 Corinthians 5:17 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Grace gives a new identity and direction.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen leaves a gossip pattern, admits setbacks, and keeps practicing truthful speech.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 2 Corinthians 5:17. Ask each student to complete: \"Because this passage teaches that grace gives a new identity and direction, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nName one old pattern and one new-creation response.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 2 Corinthians 5:17; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 2 Corinthians 5:17 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about new creation among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 32,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Grace and the Spirit",
+"scripture": "Galatians 3:2-3",
+"focus": "Growth continues by the Spirit, not self-effort",
+"objective": "Students will explain how growth continues by the Spirit, not self-effort and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student begins with help, then acts as if asking for help is weakness.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nThe Christian life begins and continues through God's Spirit. Discipline matters, but it is cooperation with grace, not an attempt to become worthy.\n- Read Galatians 3:2-3 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Growth continues by the Spirit, not self-effort.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nPraying for patience and also leaving a heated chat before responding.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Galatians 3:2-3. Ask each student to complete: \"Because this passage teaches that growth continues by the Spirit, not self-effort, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nPair one prayer for help with one obedient next step.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Galatians 3:2-3; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Galatians 3:2-3 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about grace and the Spirit among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 33,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Walking in the Spirit",
+"scripture": "Galatians 5:16",
+"focus": "Daily choices feed one direction",
+"objective": "Students will explain how daily choices feed one direction and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nAlgorithms strengthen whatever content receives attention.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nDesires compete for influence. Walking in the Spirit means repeatedly choosing inputs, relationships, and actions that support God's direction.\n- Read Galatians 5:16 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Daily choices feed one direction.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nMuting harmful content and replacing it with music, Scripture, or friends that strengthen faith.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Galatians 5:16. Ask each student to complete: \"Because this passage teaches that daily choices feed one direction, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChange one input that regularly pulls you away from wise choices.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Galatians 5:16; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Galatians 5:16 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about walking in the Spirit among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 34,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Fruitfulness in Grace",
+"scripture": "John 15:4, 8",
+"focus": "Fruit grows through abiding in Christ",
+"objective": "Students will explain how fruit grows through abiding in Christ and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA branch cannot manufacture fruit after disconnecting from the tree.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nLasting character and service flow from connection to Jesus. Activity without abiding can become exhaustion, performance, or image management.\n- Read John 15:4, 8 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Fruit grows through abiding in Christ.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA busy student schedules rest and prayer instead of using ministry to avoid personal struggles.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to John 15:4, 8. Ask each student to complete: \"Because this passage teaches that fruit grows through abiding in Christ, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nProtect one time this week to remain with Christ before serving.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of John 15:4, 8; pray for the real situations students named without exposing private details.",
+"discussion": "- What does John 15:4, 8 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about fruitfulness in grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 35,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Grace and the Flesh",
+"scripture": "Romans 7:18-25",
+"focus": "Struggle calls for surrender and help",
+"objective": "Students will explain how struggle calls for surrender and help and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nYou know the right response but keep repeating the same habit.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nPaul describes the seriousness of inner conflict without making peace with sin. Grace allows honest confession, practical safeguards, and hope in Christ.\n- Read Romans 7:18-25 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Struggle calls for surrender and help.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen tells a trusted adult about pornography, anger, or dishonesty and accepts accountability.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 7:18-25. Ask each student to complete: \"Because this passage teaches that struggle calls for surrender and help, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nIdentify one trigger, one exit plan, and one safe person.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 7:18-25; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 7:18-25 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about grace and the flesh among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 36,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Victory Through Grace",
+"scripture": "Isaiah 26:3-4",
+"focus": "Trust steadies the mind",
+"objective": "Students will explain how trust steadies the mind and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nRumors and constant notifications keep a student's thoughts unsettled.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nPeace grows as the mind returns to God's character. Biblical peace can coexist with unresolved circumstances and appropriate action.\n- Read Isaiah 26:3-4 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Trust steadies the mind.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nTurning off notifications during homework, praying, and addressing a rumor directly and calmly.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Isaiah 26:3-4. Ask each student to complete: \"Because this passage teaches that trust steadies the mind, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nUse a truth-based reset whenever your mind begins spiraling.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Isaiah 26:3-4; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Isaiah 26:3-4 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about victory through grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 37,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Christian Liberty",
+"scripture": "Galatians 5:13",
+"focus": "Freedom serves love",
+"objective": "Students will explain how freedom serves love and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student argues, 'I can do what I want; it is not technically wrong.'\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nChristian freedom is release from sin's rule, not permission to use people. Mature choices consider conscience, influence, and a neighbor's good.\n- Read Galatians 5:13 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Freedom serves love.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nSkipping a joke or post that is allowed but likely to humiliate someone.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Galatians 5:13. Ask each student to complete: \"Because this passage teaches that freedom serves love, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nAsk, 'Will this freedom help me serve?' before one choice.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Galatians 5:13; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Galatians 5:13 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about Christian liberty among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 38,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Servanthood and Love",
+"scripture": "Matthew 22:37-39",
+"focus": "Love serves without chasing status",
+"objective": "Students will explain how love serves without chasing status and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nEveryone wants the microphone, but no one wants cleanup.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJesus joins love for God with love for neighbor. Humble service treats unnoticed tasks as valuable because people matter to God.\n- Read Matthew 22:37-39 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Love serves without chasing status.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nWelcoming a new student, cleaning after youth group, or helping a sibling without posting it.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Matthew 22:37-39. Ask each student to complete: \"Because this passage teaches that love serves without chasing status, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nDo one needed task that is unlikely to receive applause.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Matthew 22:37-39; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Matthew 22:37-39 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about servanthood and love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 39,
+"quarter": "Q3: Grace Changes Everything",
+"topic": "Review and Grace Testimony Workshop",
+"scripture": "Ephesians 2:8-10",
+"focus": "Grace saves, changes, and sends us",
+"objective": "Students will explain how grace saves, changes, and sends us and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nStudents create a short before-grace-growth testimony.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nReview connects gift, forgiveness, identity, the Spirit, struggle, peace, freedom, and service. A testimony should center on Christ rather than exaggerate the past.\n- Read Ephesians 2:8-10 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Grace saves, changes, and sends us.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student shares one honest area where God is still helping them grow.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Ephesians 2:8-10. Ask each student to complete: \"Because this passage teaches that grace saves, changes, and sends us, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nWrite a 60-second testimony with one verse and one next step.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Ephesians 2:8-10; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Ephesians 2:8-10 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review and grace testimony workshop among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 40,
+"quarter": "Q4: Living It Out",
+"topic": "The Armor of God",
+"scripture": "Ephesians 6:10-18",
+"focus": "God equips believers for spiritual resistance",
+"objective": "Students will explain how God equips believers for spiritual resistance and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nProtective sports equipment works only when it is understood and used.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nThe armor describes truth, righteousness, gospel readiness, faith, salvation, Scripture, and prayer. The enemy is spiritual; classmates are not the enemy.\n- Read Ephesians 6:10-18 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God equips believers for spiritual resistance.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nAnswering a lie about your worth with truth rather than attacking the person who repeated it.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Ephesians 6:10-18. Ask each student to complete: \"Because this passage teaches that God equips believers for spiritual resistance, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChoose one piece of armor to practice intentionally each day.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Ephesians 6:10-18; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Ephesians 6:10-18 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about the armor of God among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 41,
+"quarter": "Q4: Living It Out",
+"topic": "God's Promises",
+"scripture": "Jeremiah 29:11-13",
+"focus": "Hope grows in faithful seeking",
+"objective": "Students will explain how hope grows in faithful seeking and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA verse is used as a promise that every short-term plan will succeed.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJeremiah spoke hope to people facing a long exile. God's good purposes can include waiting, faithfulness, and seeking Him before circumstances improve.\n- Read Jeremiah 29:11-13 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Hope grows in faithful seeking.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student rejected from a program grieves, seeks counsel, and continues faithfully without assuming God failed.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Jeremiah 29:11-13. Ask each student to complete: \"Because this passage teaches that hope grows in faithful seeking, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nBring one disappointed plan to God and ask how to be faithful now.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Jeremiah 29:11-13; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Jeremiah 29:11-13 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about God's promises among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 42,
+"quarter": "Q4: Living It Out",
+"topic": "Prayer and Fellowship",
+"scripture": "1 Thessalonians 5:16-18",
+"focus": "Prayer becomes a rhythm of life",
+"objective": "Students will explain how prayer becomes a rhythm of life and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA friend receives messages only when someone needs a favor.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nContinual prayer means an open relationship with God throughout ordinary moments. It includes praise, lament, requests, listening, and gratitude.\n- Read 1 Thessalonians 5:16-18 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Prayer becomes a rhythm of life.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA short prayer before a test, after conflict, and while noticing something beautiful.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 Thessalonians 5:16-18. Ask each student to complete: \"Because this passage teaches that prayer becomes a rhythm of life, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nUse three daily reminders to pause and pray honestly.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 Thessalonians 5:16-18; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 Thessalonians 5:16-18 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about prayer and fellowship among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 43,
+"quarter": "Q4: Living It Out",
+"topic": "Serving Others",
+"scripture": "John 13:12-17",
+"focus": "Jesus leads through humble service",
+"objective": "Students will explain how Jesus leads through humble service and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA leader assigns every unpleasant job to younger students.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nJesus uses His authority to serve. Christian leadership does not seek titles; it notices needs, protects dignity, and participates in difficult work.\n- Read John 13:12-17 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Jesus leads through humble service.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA youth leader sets up chairs and listens to a younger student rather than demanding special treatment.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to John 13:12-17. Ask each student to complete: \"Because this passage teaches that Jesus leads through humble service, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nServe beside someone, not merely tell them what to do.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of John 13:12-17; pray for the real situations students named without exposing private details.",
+"discussion": "- What does John 13:12-17 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about serving others among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 44,
+"quarter": "Q4: Living It Out",
+"topic": "Evangelism and Witness",
+"scripture": "Romans 10:9-15",
+"focus": "Share the gospel clearly and respectfully",
+"objective": "Students will explain how share the gospel clearly and respectfully and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA debate online becomes more about winning than helping someone know Jesus.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nWitness includes a clear message about Jesus, an honest personal story, respectful listening, and dependence on God. Pressure and insults contradict the message.\n- Read Romans 10:9-15 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Share the gospel clearly and respectfully.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nAsk a friend what they believe, listen fully, then explain your hope without forcing a response.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Romans 10:9-15. Ask each student to complete: \"Because this passage teaches that share the gospel clearly and respectfully, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nPrepare a one-minute gospel explanation and practice it with a partner.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Romans 10:9-15; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Romans 10:9-15 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about evangelism and witness among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 45,
+"quarter": "Q4: Living It Out",
+"topic": "Living by the Word",
+"scripture": "Psalm 119:9-11",
+"focus": "Scripture guides choices and desires",
+"objective": "Students will explain how Scripture guides choices and desires and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA saved verse has little effect if it is never understood or obeyed.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nHiding God's Word in the heart includes reading in context, remembering, reflecting, and applying. Scripture shapes responses before pressure arrives.\n- Read Psalm 119:9-11 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Scripture guides choices and desires.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nMemorizing a verse about speech before entering a group chat known for gossip.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Psalm 119:9-11. Ask each student to complete: \"Because this passage teaches that Scripture guides choices and desires, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nMemorize one verse and write the situation where you will use it.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Psalm 119:9-11; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Psalm 119:9-11 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about living by the word among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 46,
+"quarter": "Q4: Living It Out",
+"topic": "Overcoming Temptation",
+"scripture": "1 Corinthians 10:13",
+"focus": "God provides a faithful way out",
+"objective": "Students will explain how God provides a faithful way out and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nTemptation feels unique and impossible in the moment.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nTemptation is common, but God is faithful. The 'way out' may be leaving, blocking access, calling someone, telling the truth, or accepting help early.\n- Read 1 Corinthians 10:13 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God provides a faithful way out.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA teen hands the phone to a parent, leaves a party, or messages an accountability partner.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 Corinthians 10:13. Ask each student to complete: \"Because this passage teaches that God provides a faithful way out, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nBuild an exit plan with trigger, action, contact, and safe place.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 Corinthians 10:13; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 Corinthians 10:13 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about overcoming temptation among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 47,
+"quarter": "Q4: Living It Out",
+"topic": "Loving Difficult People",
+"scripture": "Luke 6:27-36",
+"focus": "Love refuses revenge and keeps wise boundaries",
+"objective": "Students will explain how love refuses revenge and keeps wise boundaries and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nSomeone spreads a rumor, and friends demand public retaliation.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nEnemy-love seeks another's good and refuses hatred. It does not require trusting an unsafe person, hiding abuse, or avoiding adult help.\n- Read Luke 6:27-36 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Love refuses revenge and keeps wise boundaries.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nA student reports bullying, blocks harassment, prays against bitterness, and does not retaliate.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Luke 6:27-36. Ask each student to complete: \"Because this passage teaches that love refuses revenge and keeps wise boundaries, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChoose one non-retaliatory response and involve a safe adult when needed.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Luke 6:27-36; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Luke 6:27-36 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about loving difficult people among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 48,
+"quarter": "Q4: Living It Out",
+"topic": "Gratitude and Worship",
+"scripture": "Psalm 105:1-4",
+"focus": "Gratitude remembers and declares God's goodness",
+"objective": "Students will explain how gratitude remembers and declares God's goodness and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nComparison makes someone ignore every good gift they already have.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nWorship turns attention toward God and remembers His works. Gratitude is honest about pain while refusing to let pain become the whole story.\n- Read Psalm 105:1-4 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Gratitude remembers and declares God's goodness.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nAfter a hard week, a teen names both the struggle and three signs of God's care.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Psalm 105:1-4. Ask each student to complete: \"Because this passage teaches that gratitude remembers and declares God's goodness, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nKeep a seven-day gratitude record and share one entry.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Psalm 105:1-4; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Psalm 105:1-4 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about gratitude and worship among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 49,
+"quarter": "Q4: Living It Out",
+"topic": "Review of God's Love",
+"scripture": "1 John 4:9-12",
+"focus": "Received love becomes visible love",
+"objective": "Students will explain how received love becomes visible love and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nTeams trace how God's love changes conflict, inclusion, and service.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nReview should move beyond recall: students explain how sacrifice, constancy, forgiveness, the Spirit, and practical love fit together.\n- Read 1 John 4:9-12 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Received love becomes visible love.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nCreate a response plan for exclusion, gossip, or family conflict.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to 1 John 4:9-12. Ask each student to complete: \"Because this passage teaches that received love becomes visible love, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nCarry out one step from the plan and reflect on the result.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of 1 John 4:9-12; pray for the real situations students named without exposing private details.",
+"discussion": "- What does 1 John 4:9-12 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review of God's love among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 50,
+"quarter": "Q4: Living It Out",
+"topic": "Review of Faith",
+"scripture": "Proverbs 3:5-6",
+"focus": "Faith trusts God through real decisions",
+"objective": "Students will explain how faith trusts God through real decisions and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nStudents revisit purpose, pressure, worry, and habits.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nMature faith uses truth, prayer, counsel, courage, and steady practice. It does not demand certainty before obedience.\n- Read Proverbs 3:5-6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Faith trusts God through real decisions.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nRole-play an invitation to cheat, hide belief, or follow a risky crowd.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Proverbs 3:5-6. Ask each student to complete: \"Because this passage teaches that faith trusts God through real decisions, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nWrite a faith statement for one current decision.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Proverbs 3:5-6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Proverbs 3:5-6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review of faith among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 51,
+"quarter": "Q4: Living It Out",
+"topic": "Review of Grace",
+"scripture": "Titus 2:11-12",
+"focus": "Grace saves and trains us to live differently",
+"objective": "Students will explain how grace saves and trains us to live differently and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nA student confuses grace with avoiding consequences.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nGrace forgives and also teaches. Students connect justification, new identity, the Spirit, safeguards, freedom, peace, and service.\n- Read Titus 2:11-12 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: Grace saves and trains us to live differently.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nRevise a real habit plan using grace, accountability, and a practical boundary.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Titus 2:11-12. Ask each student to complete: \"Because this passage teaches that grace saves and trains us to live differently, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nShare one growth goal with a trusted adult or leader.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Titus 2:11-12; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Titus 2:11-12 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about review of grace among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+},
+{
+"week": 52,
+"quarter": "Q4: Living It Out",
+"topic": "Celebration and Commitment",
+"scripture": "Philippians 1:6",
+"focus": "God continues His work in us",
+"objective": "Students will explain how God continues His work in us and identify one faithful response in a realistic teenage situation.",
+"activity": "INTRODUCTION\nThe class looks back without pretending everyone has finished growing.\nOpening question: What would make this situation easy or difficult for someone your age?\n\nBIBLE ANALYSIS\nCelebration remembers God's faithfulness; commitment names the next faithful step. Students are invited, not manipulated, to respond honestly.\n- Read Philippians 1:6 aloud in two translations if available.\n- Ask students to identify repeated words, contrasts, commands, promises, or consequences.\n- Summarize the passage in one sentence: God continues His work in us.\n\nEXAMPLES AND TEENAGE EXPERIENCE\nStudents share testimonies, affirm one another's growth, worship, and write private commitments.\nReal-life discussion: Imagine this happens at school, at home, at church, on a team, or online. What pressures might affect the student's response? What would a wise, Christlike response look like?\n\nBIBLE VERSE APPLICATION\nReturn to Philippians 1:6. Ask each student to complete: \"Because this passage teaches that God continues His work in us, this week I will...\" Encourage a specific action that is safe, measurable, and motivated by grace rather than approval.\n\nWEEKLY CHALLENGE\nChoose one 30-day commitment, one support person, and one check-in date.\n\nCLOSING PRAYER PROMPT\nAsk God for understanding, courage, and help to live out the truth of Philippians 1:6; pray for the real situations students named without exposing private details.",
+"discussion": "- What does Philippians 1:6 reveal about God, people, or a faithful life?\n- What is a common misunderstanding about celebration and commitment among teenagers?\n- Which response would be easiest: ignoring the issue, following the crowd, reacting emotionally, or applying the passage? Why?\n- What boundary, habit, apology, conversation, or act of courage could put this truth into practice?"
+}
 ];
 
 // ── PROMOTION SUNDAY ── First Sunday of September each year
@@ -3504,14 +3813,30 @@ async function lpDownloadPdf(grade) {
   }
   function need(h) { if (y + h > H - 46) { doc.addPage(); header(); } }
   function para(label, txt) {
-    txt = C(txt); if (!txt) return;
+    if (!String(txt || "").trim()) return;
+    const raw = String(txt).split("\n");
     doc.setFontSize(10);
-    const lines = doc.splitTextToSize(txt, CW - 12 - (label ? 62 : 0));
-    need(lines.length * 13 + 4);
-    if (label) { doc.setFont("helvetica", "bold"); doc.setTextColor(92, 74, 199); doc.text(label, M + 12, y); }
-    doc.setFont("helvetica", "normal"); doc.setTextColor(40, 40, 60);
-    doc.text(lines, M + 12 + (label ? 62 : 0), y);
-    y += lines.length * 13 + 4;
+    if (raw.length === 1) {
+      const t1 = C(raw[0]); const lines = doc.splitTextToSize(t1, CW - 12 - 62);
+      need(lines.length * 13 + 4);
+      doc.setFont("helvetica", "bold"); doc.setTextColor(92, 74, 199); doc.text(label, M + 12, y);
+      doc.setFont("helvetica", "normal"); doc.setTextColor(40, 40, 60); doc.text(lines, M + 74, y);
+      y += lines.length * 13 + 4; return;
+    }
+    need(30); doc.setFont("helvetica", "bold"); doc.setTextColor(92, 74, 199); doc.setFontSize(10.5);
+    doc.text(label.toUpperCase(), M + 12, y); y += 14;
+    raw.forEach(l => {
+      const t = C(l);
+      if (!t) { y += 4; return; }
+      const head = /^[A-Z][A-Z ,&'-]+$/.test(t);
+      doc.setFont("helvetica", head ? "bold" : "normal"); doc.setFontSize(head ? 9.5 : 10);
+      doc.setTextColor(head ? 13 : 40, head ? 122 : 40, head ? 138 : 60);
+      const lines = doc.splitTextToSize(t, CW - 24);
+      need(lines.length * 12.5 + (head ? 6 : 0));
+      if (head) y += 4;
+      doc.text(lines, M + 18, y); y += lines.length * 12.5;
+    });
+    y += 4;
   }
   header();
   let lastQ = null;
@@ -3559,8 +3884,8 @@ function renderLessonPlanViewerTab() {
         <div style="font-size:13px;font-weight:700;color:#a5f3fc;margin-bottom:8px;">${today.scripture || ""}</div>
         ${today.focus ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Focus:</b> ${today.focus}</div>` : ""}
         ${today.objective ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Objective:</b> ${today.objective}</div>` : ""}
-        ${today.activity ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
-        ${today.discussion ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
+        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
+        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
       </div>` : `<div style="text-align:center;padding:14px;color:#7b7a90;font-size:12px;font-weight:700;margin-bottom:16px;">No lesson mapped to this week yet (Week ${todaysWeek}).</div>`;
 
     const fullListHtml = plan.map(w => `
@@ -3573,8 +3898,8 @@ function renderLessonPlanViewerTab() {
           <div style="color:#5c4ac7;font-weight:700;margin-bottom:4px;">${w.scripture || ""}</div>
           ${w.focus ? `<div style="margin-bottom:4px;"><b>Focus:</b> ${w.focus}</div>` : ""}
           ${w.objective ? `<div style="margin-bottom:4px;"><b>Objective:</b> ${w.objective}</div>` : ""}
-          ${w.activity ? `<div style="margin-bottom:4px;"><b>Activity:</b> ${w.activity}</div>` : ""}
-          ${w.discussion ? `<div><b>Discussion:</b> ${w.discussion}</div>` : ""}
+          ${w.activity ? `<div style="white-space:pre-line;margin-bottom:4px;"><b>Activity:</b> ${w.activity}</div>` : ""}
+          ${w.discussion ? `<div style="white-space:pre-line;"><b>Discussion:</b> ${w.discussion}</div>` : ""}
         </div>
       </div>`).join("");
 
@@ -4224,7 +4549,7 @@ function lpField(label, grade, week, key, value, isTextarea) {
   const safeVal = (value || "").toString().replace(/</g,"&lt;");
   if (isTextarea) {
     return `<div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.5);margin-bottom:3px;">${label}</div>
-      <textarea id="${id}" rows="2" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:8px;resize:vertical;">${safeVal}</textarea>`;
+      <textarea id="${id}" rows="8" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:8px;resize:vertical;">${safeVal}</textarea>`;
   }
   return `<div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.5);margin-bottom:3px;">${label}</div>
     <input id="${id}" type="text" value="${safeVal}" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:8px;" />`;
@@ -4530,7 +4855,7 @@ function lpUploadField(grade, idx, key, label, value, isTextarea) {
   const safeVal = (value || "").toString().replace(/</g,"&lt;");
   if (isTextarea) {
     return `<div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.5);margin-bottom:3px;">${label}</div>
-      <textarea id="${id}" rows="2" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:6px;resize:vertical;">${safeVal}</textarea>`;
+      <textarea id="${id}" rows="8" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:6px;resize:vertical;">${safeVal}</textarea>`;
   }
   return `<div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.5);margin-bottom:3px;">${label}</div>
     <input id="${id}" type="text" value="${safeVal}" style="width:100%;padding:8px 10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:white;outline:none;margin-bottom:6px;" />`;
