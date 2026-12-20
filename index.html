@@ -1535,7 +1535,8 @@ async function lpRefreshFromSheet() {
 function lpStatusHtml() {
   const l = lpLastLoad;
   return `<div style="margin:18px 0 6px;padding:10px 12px;border-radius:10px;background:#f1effc;font-size:11px;font-weight:700;color:#5b5a72;">
-    Loaded from: ${l.source}${l.at ? " at " + l.at : ""} · ${l.count} row(s) in sheet${l.err ? " · " + String(l.err).replace(/</g,"&lt;") : ""}
+    App build: lesson-v2 · Loaded from: ${l.source}${l.at ? " at " + l.at : ""} · ${l.count} row(s) in sheet${l.err ? " · " + String(l.err).replace(/</g,"&lt;") : ""}<br>
+    Grades in sheet: ${Object.keys(lessonPlansData).map(g => "Grade " + g + " = " + lessonPlansData[g].length + " wk, " + lessonPlansData[g].filter(w => /FOUR BIBLE PASSAGES/.test(w.activity || "")).length + " with 4-passage section").join(" | ") || "none"}
     <button onclick="lpRefreshFromSheet()" style="display:block;width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#5c4ac7;color:white;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;">🔄 Refresh lesson plan from sheet</button></div>`;
 }
 
@@ -1577,6 +1578,20 @@ async function saveLessonPlanBulk(grade, weeksArray) {
 // Finds which week of the plan corresponds to "now" — the plan is simply
 // walked in order starting from Week 1 on the first Sunday of the school
 // year (promotion Sunday), one week advancing every Sunday after that.
+// Possible teaching date for a lesson week: Week 1 = first Sunday of September
+// (promotion Sunday) of the current school year, then one week per Sunday.
+function lpWeekDate(n) {
+  const now = (typeof getMockNow === "function" && getMockNow()) ? getMockNow() : new Date();
+  function firstSun(y) { const d = new Date(y, 8, 1); return new Date(y, 8, 1 + (7 - d.getDay()) % 7); }
+  let start = firstSun(now.getFullYear());
+  if (now < start) start = firstSun(now.getFullYear() - 1);
+  return new Date(start.getFullYear(), start.getMonth(), start.getDate() + 7 * (Number(n) - 1));
+}
+function lpWeekDateStr(n, withYear) {
+  const d = lpWeekDate(n);
+  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: withYear ? "numeric" : undefined });
+}
+
 function getCurrentLessonWeekNumber() {
   const now = getMockNow ? getMockNow() : new Date();
   // Find the most recent Promotion Sunday (first Sunday of September) on
@@ -1613,7 +1628,7 @@ function renderTodaysLessonCard(grade) {
     <div style="background:linear-gradient(135deg,#3b2f8f,#5c4ac7);border-radius:16px;padding:14px 16px;margin-bottom:16px;color:white;box-shadow:0 8px 24px rgba(59,47,143,0.3);">
       <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="toggleCollapsibleSection('${uid}Body','${uid}Chevron')">
         <div>
-          <div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.7);letter-spacing:0.5px;">📖 TODAY'S LESSON — WEEK ${today.week}</div>
+          <div style="font-size:10px;font-weight:800;color:rgba(255,255,255,0.7);letter-spacing:0.5px;">📖 TODAY'S LESSON — WEEK ${today.week} · ${lpWeekDateStr(today.week, true)}</div>
           <div style="font-size:15px;font-weight:900;margin-top:2px;">${today.topic || ""}</div>
         </div>
         <span id="${uid}Chevron" style="font-size:14px;color:rgba(255,255,255,0.7);">▶</span>
@@ -1622,8 +1637,10 @@ function renderTodaysLessonCard(grade) {
         <div style="font-size:13px;font-weight:700;color:#a5f3fc;margin-bottom:8px;">${today.scripture || ""}</div>
         ${today.focus ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Focus:</b> ${today.focus}</div>` : ""}
         ${today.objective ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Objective:</b> ${today.objective}</div>` : ""}
-        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
-        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
+        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b>
+${today.activity}</div>` : ""}
+        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b>
+${today.discussion}</div>` : ""}
       </div>
     </div>`;
 }
@@ -4388,7 +4405,7 @@ async function lpDownloadPdf(grade) {
     }
     need(60);
     doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(10, 61, 69);
-    const t = doc.splitTextToSize("Week " + w.week + " - " + (C(w.topic) || "(untitled)"), CW);
+    const t = doc.splitTextToSize("Week " + w.week + " (" + lpWeekDateStr(w.week, true) + ") - " + (C(w.topic) || "(untitled)"), CW);
     doc.text(t, M, y); y += t.length * 15;
     if (w.scripture) { doc.setFont("helvetica", "italic"); doc.setFontSize(10); doc.setTextColor(13, 122, 138); doc.text(doc.splitTextToSize(C(w.scripture), CW), M + 12, y); y += 14; }
     para("Focus:", w.focus); para("Objective:", w.objective); para("Activity:", w.activity); para("Discussion:", w.discussion);
@@ -4418,27 +4435,31 @@ function renderLessonPlanViewerTab() {
     const today = plan.find(w => Number(w.week) === todaysWeek);
     const todayHtml = today ? `
       <div style="background:linear-gradient(135deg,#3b2f8f,#5c4ac7);border-radius:16px;padding:18px;color:white;margin-bottom:16px;box-shadow:0 8px 24px rgba(59,47,143,0.3);">
-        <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.7);letter-spacing:0.5px;margin-bottom:4px;">📖 TODAY'S LESSON — WEEK ${today.week}</div>
+        <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.7);letter-spacing:0.5px;margin-bottom:4px;">📖 TODAY'S LESSON — WEEK ${today.week} · ${lpWeekDateStr(today.week, true)}</div>
         <div style="font-size:18px;font-weight:900;margin-bottom:6px;">${today.topic || ""}</div>
         <div style="font-size:13px;font-weight:700;color:#a5f3fc;margin-bottom:8px;">${today.scripture || ""}</div>
         ${today.focus ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Focus:</b> ${today.focus}</div>` : ""}
         ${today.objective ? `<div style="font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Objective:</b> ${today.objective}</div>` : ""}
-        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b> ${today.activity}</div>` : ""}
-        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b> ${today.discussion}</div>` : ""}
+        ${today.activity ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);margin-bottom:8px;"><b>Activity:</b>
+${today.activity}</div>` : ""}
+        ${today.discussion ? `<div style="white-space:pre-line;font-size:13px;color:rgba(255,255,255,0.9);"><b>Discussion:</b>
+${today.discussion}</div>` : ""}
       </div>` : `<div style="text-align:center;padding:14px;color:#7b7a90;font-size:12px;font-weight:700;margin-bottom:16px;">No lesson mapped to this week yet (Week ${todaysWeek}).</div>`;
 
     const fullListHtml = plan.map(w => `
       <div style="background:white;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(13,122,138,0.06);${Number(w.week)===todaysWeek ? "border:2px solid #5c4ac7;" : ""}">
         <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleCollapsibleSection('lpvWeek${grade}_${w.week}Body','lpvWeek${grade}_${w.week}Chevron')">
-          <div style="font-size:13px;font-weight:800;color:#0a3d45;">Week ${w.week} — ${w.topic || "(untitled)"}</div>
+          <div style="font-size:13px;font-weight:800;color:#0a3d45;">Week ${w.week} · ${lpWeekDateStr(w.week)} — ${w.topic || "(untitled)"}</div>
           <span id="lpvWeek${grade}_${w.week}Chevron" style="font-size:12px;color:#9a99ac;">▶</span>
         </div>
         <div id="lpvWeek${grade}_${w.week}Body" style="display:none;margin-top:8px;font-size:12.5px;color:#3c3b52;line-height:1.6;">
           <div style="color:#5c4ac7;font-weight:700;margin-bottom:4px;">${w.scripture || ""}</div>
           ${w.focus ? `<div style="margin-bottom:4px;"><b>Focus:</b> ${w.focus}</div>` : ""}
           ${w.objective ? `<div style="margin-bottom:4px;"><b>Objective:</b> ${w.objective}</div>` : ""}
-          ${w.activity ? `<div style="white-space:pre-line;margin-bottom:4px;"><b>Activity:</b> ${w.activity}</div>` : ""}
-          ${w.discussion ? `<div style="white-space:pre-line;"><b>Discussion:</b> ${w.discussion}</div>` : ""}
+          ${w.activity ? `<div style="white-space:pre-line;margin-bottom:4px;"><b>Activity:</b>
+${w.activity}</div>` : ""}
+          ${w.discussion ? `<div style="white-space:pre-line;"><b>Discussion:</b>
+${w.discussion}</div>` : ""}
         </div>
       </div>`).join("");
 
@@ -5048,7 +5069,7 @@ function renderLessonPlanEditor(grade) {
   const rowsHtml = plan.map(w => `
     <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:10px 12px;margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="toggleCollapsibleSection('lpWeek${w.week}Body','lpWeek${w.week}Chevron')">
-        <div style="font-size:12px;font-weight:800;color:white;">Week ${w.week} — ${w.topic || "(untitled)"} <span style="color:rgba(255,255,255,0.4);font-weight:600;">(${w.quarter || ""})</span></div>
+        <div style="font-size:12px;font-weight:800;color:white;">Week ${w.week} · ${lpWeekDateStr(w.week)} — ${w.topic || "(untitled)"} <span style="color:rgba(255,255,255,0.4);font-weight:600;">(${w.quarter || ""})</span></div>
         <span id="lpWeek${w.week}Chevron" style="font-size:12px;color:rgba(255,255,255,0.5);">▶</span>
       </div>
       <div id="lpWeek${w.week}Body" style="display:none;margin-top:10px;">
