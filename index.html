@@ -1501,12 +1501,13 @@ const TEACHERS = { 6: "Yemane Tsegay & Amots Michael", 7: "Bereket Isayas", 8: "
 // viewed read-only from each class's dashboard and the roll call screen.
 let lessonPlansData = {};
 
+let lpLastLoad = { source: "none", count: 0, err: "", at: "" };
 async function loadLessonPlansFromSheet() {
   try {
     const res = await fetch(SHEET_URL + "?type=lessonPlans&nocache=" + Date.now(), { mode: "cors" });
-    if (!res.ok) return;
+    if (!res.ok) { lpLastLoad = { source: "error", count: 0, err: "HTTP " + res.status, at: new Date().toLocaleTimeString() }; return; }
     const rows = await res.json();
-    if (!Array.isArray(rows)) return;
+    if (!Array.isArray(rows)) { lpLastLoad = { source: "error", count: 0, err: "Sheet answered: " + JSON.stringify(rows).slice(0, 80), at: new Date().toLocaleTimeString() }; return; }
     const byGrade = {};
     rows.forEach(r => {
       const g = String(r.grade);
@@ -1515,11 +1516,27 @@ async function loadLessonPlansFromSheet() {
     });
     Object.keys(byGrade).forEach(g => byGrade[g].sort((a,b) => a.week - b.week));
     lessonPlansData = byGrade;
+    lpLastLoad = { source: "sheet", count: rows.length, err: "", at: new Date().toLocaleTimeString() };
     try { localStorage.setItem("lessonPlansCache", JSON.stringify(lessonPlansData)); } catch(e) {}
   } catch(e) {
     console.error("loadLessonPlansFromSheet failed:", e);
     try { lessonPlansData = JSON.parse(localStorage.getItem("lessonPlansCache") || "{}"); } catch(e2) {}
+    lpLastLoad = { source: "old saved copy", count: 0, err: String(e && e.message || e), at: new Date().toLocaleTimeString() };
   }
+}
+async function lpRefreshFromSheet() {
+  showToast("Refreshing from the sheet…");
+  try { localStorage.removeItem("lessonPlansCache"); } catch(e) {}
+  await loadLessonPlansFromSheet();
+  renderLessonPlanViewerTab();
+  const g = (typeof adminGrade !== "undefined" && adminGrade) ? adminGrade : 7;
+  showToast(lpLastLoad.source === "sheet" ? "Sheet has " + getLessonPlanForGrade(g).length + " week(s) for Grade " + g + "." : "Could not read the sheet: " + lpLastLoad.err);
+}
+function lpStatusHtml() {
+  const l = lpLastLoad;
+  return `<div style="margin:18px 0 6px;padding:10px 12px;border-radius:10px;background:#f1effc;font-size:11px;font-weight:700;color:#5b5a72;">
+    Loaded from: ${l.source}${l.at ? " at " + l.at : ""} · ${l.count} row(s) in sheet${l.err ? " · " + String(l.err).replace(/</g,"&lt;") : ""}
+    <button onclick="lpRefreshFromSheet()" style="display:block;width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#5c4ac7;color:white;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;">🔄 Refresh lesson plan from sheet</button></div>`;
 }
 
 function getLessonPlanForGrade(grade) {
@@ -3915,6 +3932,7 @@ function renderLessonPlanViewerTab() {
   } else {
     el.innerHTML = renderForGrade(adminGrade);
   }
+  el.innerHTML += lpStatusHtml();
 }
 
 function renderSuperAdminTab() {
