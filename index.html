@@ -7492,10 +7492,10 @@ function sdAutoMsg(e) {
   if (next) {
     const who = next.parents.map(p => { const kid = sdChildOf(p.name); return p.name + "'s turn" + (kid ? ", representing " + kid : ""); });
     const whoTi = next.parents.map(p => { const kid = sdChildOf(p.name); return "ተራ " + p.name + (kid ? " (ወላዲ ናይ " + kid + ")" : ""); });
-    nextLine = vL((missed ? "As a reminder, next week is " : "Next week it will be ") + who.join(", and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), (missed ? "ከም ምዝኽኻር፣ ሰንበት ዝመጽእ " : "ሰንበት ዝመጽእ ") + whoTi.join(" ከምኡውን ") + " እዩ። " + (missed ? "ክንራኸብ ተስፋ ንገብር!" : "ኩላትኩም ዳግም ክንራኸብ ንጽበ!"));
+    nextLine = vL((missed ? "As a reminder, next week is " : "Next week it will be ") + who.join(", and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), "ናይ ዝመጽእ ዘሎ ሰሙን ተረኛ ቤተሰብ ድማ " + next.parents.map(p => "እንዳ " + p.name).join(" ከምኡ ድማ ") + " እዩ። ኣብ መንፈሳዊ ዕቤት ናይ ደቅና እታ ዝነኣሰት ኣበርክቶ ስለዝኾነት ኣብ ክፍሊ ናይ ደቅኹም ንኽትርከቡ ተስፋ ንገብር።");
   } else {
     const nf = (function () { try { const w = (schedPlan ? schedPlan.weeks : []).filter(x => x.date > todayISO && x.type !== "noclass").sort((a, b) => a.date.localeCompare(b.date))[0]; return w ? [schedFam(w.a), schedFam(w.b)].filter(Boolean) : []; } catch (x) { return []; } })();
-    nextLine = nf.length ? vL((missed ? "As a reminder, next week is " : "Next week it will be ") + nf.map(f => f.parent + "'s turn").join(" and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), (missed ? "ከም ምዝኽኻር፣ ሰንበት ዝመጽእ " : "ሰንበት ዝመጽእ ") + nf.map(f => "ተራ " + f.parent).join(" ከምኡውን ") + " እዩ። " + (missed ? "ክንራኸብ ተስፋ ንገብር!" : "ኩላትኩም ዳግም ክንራኸብ ንጽበ!")) : vL("Next week's schedule will be shared soon. We look forward to seeing everyone again!", "መደብ ናይ ዝመጽእ ሰንበት ብቕልጡፍ ክንሕብር ኢና። ኩላትኩም ዳግም ክንራኸብ ንጽበ!");
+    nextLine = nf.length ? vL((missed ? "As a reminder, next week is " : "Next week it will be ") + nf.map(f => f.parent + "'s turn").join(" and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), "ናይ ዝመጽእ ዘሎ ሰሙን ተረኛ ቤተሰብ ድማ " + nf.map(f => "እንዳ " + f.parent).join(" ከምኡ ድማ ") + " እዩ። ኣብ መንፈሳዊ ዕቤት ናይ ደቅና እታ ዝነኣሰት ኣበርክቶ ስለዝኾነት ኣብ ክፍሊ ናይ ደቅኹም ንኽትርከቡ ተስፋ ንገብር።") : vL("Next week's schedule will be shared soon. We look forward to seeing everyone again!", "መደብ ናይ ዝመጽእ ሰንበት ብቕልጡፍ ክንሕብር ኢና። ኩላትኩም ዳግም ክንራኸብ ንጽበ!");
   }
   return vL("Hello ", "ሰላም ") + me + " 🙏\n\n" + lines.join("\n\n") + "\n\n" + nextLine;
 }
