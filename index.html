@@ -6,7 +6,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FaithShift</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Serif+Ethiopic:wght@400;700&family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap" rel="stylesheet">
 <!-- Lesson Plan file upload parsing: mammoth.js reads .docx, pdf.js reads .pdf, both entirely in the browser -->
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.7.0/mammoth.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -6036,14 +6036,24 @@ function schedSetType(i, t) { const w = schedPlan.weeks[i]; w.type = t; w.manual
 function schedToggleSkip(id) { const f = schedFam(id); if (!f) return; f.skip = !f.skip; schedSave(true); renderScheduleTab(); }
 function schedFamLabel(f) { return f ? f.parent + " (" + f.kids.split(";")[0].trim() + (f.kids.indexOf(";") > -1 ? " +" : "") + ")" : "—"; }
 function schedCounts() { const c = {}; (schedPlan.weeks || []).forEach(w => { if (w.type === "noclass") return; [w.a, w.b].forEach(id => { if (id) c[id] = (c[id] || 0) + 1; }); }); return c; }
+// ── Message language (Tigrinya default / English) ──
+function vLang() { try { return localStorage.getItem("viberLang") === "en" ? "en" : "ti"; } catch (x) { return "ti"; } }
+function vL(en, ti) { return vLang() === "ti" ? ti : en; }
+function vLangSelHtml() { const l = vLang(); return `<select class="vLangSel" onchange="vSetLang(this.value)" style="padding:6px 8px;border:1.5px solid #d6d3f0;border-radius:10px;font-family:'Nunito','Noto Sans Ethiopic',sans-serif;font-size:12px;font-weight:800;background:white;"><option value="ti" ${l === "ti" ? "selected" : ""}>ትግርኛ</option><option value="en" ${l === "en" ? "selected" : ""}>English</option></select>`; }
+function vSetLang(v) {
+  try { localStorage.setItem("viberLang", v === "en" ? "en" : "ti"); } catch (x) {}
+  document.querySelectorAll(".vLangSel").forEach(el => { el.value = v; });
+  if (document.getElementById("sdMsgText") && window._sdIdx != null) { try { sdFillMsg(window._sdIdx, true); } catch (x) {} }
+  showToast(v === "en" ? "Messages in English" : "መልእኽቲ ብትግርኛ");
+}
 function schedMessage() {
-  const lines = ["📅 *Sunday School parent schedule* 🙏", ""];
+  const lines = [vL("📅 *Sunday School parent schedule* 🙏", "📅 *መደብ ወለዲ ሰንበት ትምህርቲ* 🙏"), ""];
   (schedPlan.weeks || []).forEach(w => {
-    if (w.type === "noclass") { lines.push(schedNice(w.date).replace(/, \d{4}$/, "") + " — no class"); return; }
+    if (w.type === "noclass") { lines.push(schedNice(w.date).replace(/, \d{4}$/, "") + vL(" — no class", " — ትምህርቲ የለን")); return; }
     const A = schedFam(w.a), B = schedFam(w.b);
     lines.push(schedNice(w.date).replace(/, \d{4}$/, "") + (w.type === "performance" ? " 🎭" : "") + " — " + (A ? A.parent : "?") + " & " + (B ? B.parent : "?"));
   });
-  lines.push("", "🎭 = possible performance day. Please be there on your date; if you can't, swap with another family. Thank you! 💙");
+  lines.push("", vL("🎭 = possible performance day. Please be there on your date; if you can't, swap with another family. Thank you! 💙", "🎭 = ክኸውን ዝኽእል መዓልቲ ትእምርቲ። በጃኹም ኣብ ዝተመደበልኩም ዕለት ተረኽቡ፣ ክትመጹ እንተዘይኽኢልኩም ምስ ካልእ ስድራቤት ተቐያየሩ። የቐንየልና! 💙"));
   return lines.join("\n");
 }
 async function schedCopy() { try { await navigator.clipboard.writeText(schedMessage()); showToast("📋 Schedule message copied"); } catch (x) { await customModal({ title: "Copy this", message: schedMessage(), type: "alert" }); } }
@@ -6155,7 +6165,7 @@ async function schedPdfParents() {
   showToast("👪 Parents PDF ready");
 }
 function schedCanvasMonths(D) {
-  const W = 1080, M = 40, FONT = "Nunito, 'Segoe UI', sans-serif";
+  const W = 1080, M = 40, FONT = "Nunito, 'Noto Sans Ethiopic', 'Noto Serif Ethiopic', 'Segoe UI', sans-serif";
   const meas = document.createElement("canvas").getContext("2d");
   meas.font = "700 34px " + FONT;
   const blocks = D.months.map(m => ({ m, rows: m.rows.map(r => ({ r, lines: sdWrap(meas, r.names[0] + "  &  " + r.names[1], W - 2 * M - 240) })) }));
@@ -6165,8 +6175,8 @@ function schedCanvasMonths(D) {
   const ctx = cv.getContext("2d");
   const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0a5260"); bg.addColorStop(0.55, "#3b2f8f"); bg.addColorStop(1, "#7c3aed");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "900 62px " + FONT; ctx.fillText("Parent Volunteer Schedule", W / 2, 110);
-  ctx.font = "700 32px " + FONT; ctx.fillStyle = "#ffe08a"; ctx.fillText("Two families help each Sunday  ·  🎭 = possible performance day", W / 2, 170);
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "900 62px " + FONT; ctx.fillText(vL("Parent Volunteer Schedule", "መደብ ኣገልግሎት ወለዲ"), W / 2, 110);
+  ctx.font = "700 32px " + FONT; ctx.fillStyle = "#ffe08a"; ctx.fillText(vL("Two families help each Sunday  ·  🎭 = possible performance day", "ሰንበት ሰንበት ክልተ ስድራቤት የገልግሉ  ·  🎭 = ክኸውን ዝኽእል መዓልቲ ትእምርቲ"), W / 2, 170);
   let y = 230;
   blocks.forEach(b => {
     const h = 76 + b.rows.reduce((a, x) => a + Math.max(1, x.lines.length) * 44 + 22, 0);
@@ -6185,11 +6195,11 @@ function schedCanvasMonths(D) {
     });
     y += h + 34;
   });
-  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 30px " + FONT; ctx.fillText("💙 Thank you for serving our Sunday School family", W / 2, H - 28);
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "800 30px " + FONT; ctx.fillText(vL("💙 Thank you for serving our Sunday School family", "💙 ንስድራቤት ሰንበት ትምህርትና ስለዘገልገልኩም የቐንየልና"), W / 2, H - 28);
   return cv;
 }
 function schedCanvasNames(D) {
-  const W = 1080, M = 40, FONT = "Nunito, 'Segoe UI', sans-serif";
+  const W = 1080, M = 40, FONT = "Nunito, 'Noto Sans Ethiopic', 'Noto Serif Ethiopic', 'Segoe UI', sans-serif";
   const meas = document.createElement("canvas").getContext("2d"); meas.font = "700 32px " + FONT;
   const rows = D.fams.map(f => ({ f, lines: sdWrap(meas, f.dates.map(d => d.day + (d.perf ? " 🎭" : "")).join("  ·  "), W - 2 * M - 420) }));
   let H = 300; rows.forEach(r => { H += Math.max(1, r.lines.length) * 42 + 26; }); H += 70;
@@ -6197,8 +6207,8 @@ function schedCanvasNames(D) {
   const ctx = cv.getContext("2d");
   const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#0a5260"); bg.addColorStop(0.55, "#3b2f8f"); bg.addColorStop(1, "#7c3aed");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "900 62px " + FONT; ctx.fillText("Find Your Name", W / 2, 110);
-  ctx.font = "700 32px " + FONT; ctx.fillStyle = "#ffe08a"; ctx.fillText("Your Sundays at a glance  ·  🎭 = possible performance day", W / 2, 170);
+  ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "900 62px " + FONT; ctx.fillText(vL("Find Your Name", "ስምኩም ድለዩ"), W / 2, 110);
+  ctx.font = "700 32px " + FONT; ctx.fillStyle = "#ffe08a"; ctx.fillText(vL("Your Sundays at a glance  ·  🎭 = possible performance day", "ሰንበታትኩም ብሓጺሩ  ·  🎭 = ክኸውን ዝኽእል መዓልቲ ትእምርቲ"), W / 2, 170);
   const top = 215, ch = H - top - 50;
   ctx.shadowColor = "rgba(0,0,0,0.25)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.fillStyle = "#fff"; sdRoundRect(ctx, M, top, W - 2 * M, ch, 30); ctx.fill(); ctx.shadowColor = "transparent";
   let y = top + 20; ctx.textAlign = "left";
@@ -6263,6 +6273,7 @@ function renderScheduleTab() {
         <button onclick="schedPdfParents()" style="${bt}background:linear-gradient(135deg,#7360f2,#a855f7);color:white;">👪 Parents PDF</button>
         <button onclick="schedImages()" style="${bt}background:linear-gradient(135deg,#0a5260,#0d7a8a);color:white;">🖼️ Parents images (Viber)</button>
         <button onclick="schedCopy()" style="${bt}background:#e8e4fb;color:#3b2f8f;">📋 Copy as text</button>
+        ${vLangSelHtml()}
       </div>
     </div>
     <div style="background:#fff;border:1.5px solid #e0dcf7;border-radius:14px;padding:12px;margin-bottom:12px;">
@@ -7310,7 +7321,7 @@ function sdOpen(idx) {
     <div id="sdMsg" style="font-size:12px;font-weight:800;color:#b42318;margin-top:8px;"></div>
     ${canEdit ? `<button onclick="sdSave(${idx})" style="width:100%;margin-top:10px;padding:12px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;border:none;border-radius:12px;background:#e0f5f7;color:#0a5260;cursor:pointer;">💾 Save changes</button>
     <div style="margin-top:16px;padding-top:12px;border-top:2px solid #f0eefb;">
-      <div style="font-size:13px;font-weight:900;color:#3b2f8f;">💬 Message for the family Viber group</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><div style="font-size:13px;font-weight:900;color:#3b2f8f;">💬 Message for the family Viber group</div>${vLangSelHtml()}</div>
       <div style="font-size:11px;color:#6b6990;font-weight:700;margin:2px 0 6px;">Pick a message, edit if you like, then copy it or open Viber. Send it at the end of class (12 PM). It never includes the PIN, since the group can see it.</div>
       <select id="sdMsgType" onchange="sdFillMsg(${idx}, true)" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #d6d3f0;border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;background:white;">
         <option value="auto">🤖 End-of-class summary (auto from attendance + schedule)</option>
@@ -7377,8 +7388,14 @@ function sdMsgFor(e, type) {
   const rec = incParentRecord(norm);
   const date = rec && rec.date ? rec.date : "this Sunday";
   const first = String(e.parent || "").trim() || "family";
-  const cls = "Grade " + e.grade + (e.teacher ? " (" + e.teacher + ")" : "");
+  const cls = vL("Grade ", "ክፍሊ ") + e.grade + (e.teacher ? " (" + e.teacher + ")" : "");
   if (type === "auto") return sdAutoMsg(e);
+  if (vLang() === "ti") {
+    const hi = "ሰላም " + first + " 🙏\n\n";
+    if (type === "reminder") return hi + "ኣብ ዕዮ ሰንበት ትምህርቲ " + cls + " " + (rec && rec.date ? "ኣብ " + date : "ኣብዚ ሰንበት") + " ክትሕግዙ ከም ዝተመደብኩም ብሕያውነት ነዘኻኽረኩም። ምሳና ብምግልጋልኩም የቐንየልና! ክትመጹ እንተዘይኽኢልኩም፡ ንምትሕልላፍ ክንሰናዳእ ቀዲምኩም ኣፍልጡና።\n\nበረኸት 💙";
+    if (type === "info") return hi + "ንመዛግብቲ ሰንበት ትምህርትና ንዓርእስቲ " + e.child + " (" + cls + ") ኣሐዲስና ኣለና። ትኽክለኛ ቁጽሪ ተሌፎንኩምን ኣድራሻ ገዛኹምን ከተረጋግጹልና ትኽእሉ ዲኹም? የቐንየልና!\n\nበረኸት 💙";
+    return hi + "ሎሚ ምስ " + e.child + " ኣብ ሰንበት ትምህርቲ " + cls + " ብምስታፍኩም የቐንየልና! ንሓገዝኩምን ግዜኹምን ብጣዕሚ የመስግን። ሰንበት ዝመጽእ ክንራኸብ 💙";
+  }
   if (type === "reminder") return "Hello " + first + " 🙏\n\nA friendly reminder that you are scheduled to help in " + cls + " Sunday School on " + date + ". Thank you for serving with us! If you can't make it, please let us know early so we can arrange a swap.\n\nBlessings 💙";
   if (type === "info") return "Hello " + first + " 🙏\n\nWe are updating our Sunday School records for " + e.child + " (" + cls + "). Could you please confirm your best phone number and home address with us? Thank you!\n\nBlessings 💙";
   return "Hello " + first + " 🙏\n\nThank you for being part of " + cls + " Sunday School today with " + e.child + "! We are grateful for your help and your time. See you next Sunday 💙";
@@ -7420,14 +7437,14 @@ function sdStarLine(name) {
   const t = starredToday(name);
   if (!t) return "";
   const n = starCount(name).yr;
-  return "\n⭐ " + (t.type === "volunteer" ? "You earned a star for volunteering today" : "You earned a star today") + " — that's " + n + " star" + (n === 1 ? "" : "s") + " this school year! 🌟";
+  return vL("\n⭐ " + (t.type === "volunteer" ? "You earned a star for volunteering today" : "You earned a star today") + " — that's " + n + " star" + (n === 1 ? "" : "s") + " this school year! 🌟", "\n⭐ " + (t.type === "volunteer" ? "ብፍቓደኛነት ስለዝተሳተፍኩም ሓንቲ ኮኾብ ረኺብኩም" : "ሎሚ ሓንቲ ኮኾብ ረኺብኩም") + " — ኣብዚ ዓመተ ትምህርቲ ድማ " + n + " ኮኾብ ኣለኩም! 🌟");
 }
-function sdNames(list) { return list.length <= 1 ? (list[0] || "") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+function sdNames(list) { return list.length <= 1 ? (list[0] || "") : list.slice(0, -1).join(", ") + vL(" and ", " ከምኡውን ") + list[list.length - 1]; }
 function sdWithKid(name, kid) {
   const n = starCount(name).yr;
   const bits = [];
-  if (kid) bits.push(kid + "'s parent");
-  if (n) bits.push("⭐ " + n + " star" + (n === 1 ? "" : "s") + " this year");
+  if (kid) bits.push(vL(kid + "'s parent", "ወላዲ ናይ " + kid));
+  if (n) bits.push(vL("⭐ " + n + " star" + (n === 1 ? "" : "s") + " this year", "⭐ " + n + " ኮኾብ ኣብዚ ዓመት"));
   return name + (bits.length ? " (" + bits.join(" · ") + ")" : "");
 }
 function sdAutoMsg(e) {
@@ -7450,10 +7467,10 @@ function sdAutoMsg(e) {
   if (myNoShow) myConfirmed = false;
   const lines = [];
   let missed = false;
-  if (myStar && myStar.type === "volunteer") lines.push("🙌 Thank you " + me + " for also volunteering today, outside of your scheduled turn! We truly appreciate your extra help and heart for serving. 💙" + sdStarLine(me));
-  else if (myStar || myConfirmed) lines.push("Thank you " + me + " for participating today" + (myKid ? " (" + myKid + "'s parent)" : "") + "! We really appreciate your participation and commitment. 💙" + (myStar ? sdStarLine(me) : (starCount(me).yr ? "\n⭐ You have " + starCount(me).yr + " star" + (starCount(me).yr === 1 ? "" : "s") + " so far this school year!" : "")));
-  else if (myNoShow || mySched) { missed = true; lines.push("Sorry we missed you today, " + me + ". 🙏 We hope you and your family are doing well, and you are in our prayers. 💙"); }
-  else lines.push("Thank you " + me + " for being part of our Grade " + g + " family" + (myKid ? " with " + myKid : "") + "! 💙");
+  if (myStar && myStar.type === "volunteer") lines.push(vL("🙌 Thank you " + me + " for also volunteering today, outside of your scheduled turn! We truly appreciate your extra help and heart for serving. 💙", "🙌 " + me + "፣ ካብ ዝተመደበልኩም ተራ ወጻኢ ሎሚ ብፍቓደኛነት ስለዝተሳተፍኩም የቐንየልና! ተወሳኺ ሓገዝኩምን ንኣገልግሎት ዘለኩም ልብን ብጣዕሚ ነኽብሮ። 💙") + sdStarLine(me));
+  else if (myStar || myConfirmed) lines.push(vL("Thank you " + me + " for participating today" + (myKid ? " (" + myKid + "'s parent)" : "") + "! We really appreciate your participation and commitment. 💙", me + (myKid ? " (ወላዲ ናይ " + myKid + ")" : "") + "፣ ሎሚ ብምስታፍኩም የቐንየልና! ተሳትፎኹምን ተወፋይነትኩምን ብጣዕሚ ነኽብሮ። 💙") + (myStar ? sdStarLine(me) : (starCount(me).yr ? "\n⭐ " + vL("You have " + starCount(me).yr + " star" + (starCount(me).yr === 1 ? "" : "s") + " so far this school year!", "ክሳብ ሕጂ ኣብዚ ዓመተ ትምህርቲ " + starCount(me).yr + " ኮኾብ ኣለኩም!") : "")));
+  else if (myNoShow || mySched) { missed = true; lines.push(vL("Sorry we missed you today, " + me + ". 🙏 We hope you and your family are doing well, and you are in our prayers. 💙", me + "፣ ሎሚ ተጸሊእኩምና። 🙏 ንስኹምን ስድራቤትኩምን ብሰላም ከም ዘለኩም ንውከል፣ ኣብ ጸሎትና ኣለኩም። 💙")); }
+  else lines.push(vL("Thank you " + me + " for being part of our Grade " + g + " family" + (myKid ? " with " + myKid : "") + "! 💙", me + "፣ " + (myKid ? "ምስ " + myKid + " " : "") + "ኣብ ስድራቤት ክፍሊ " + g + " ብምዃንኩም የቐንየልና! 💙"));
   // other parents who attended as their required turn
   const seen = new Set([myKey]);
   const reqOthers = [];
@@ -7465,21 +7482,22 @@ function sdAutoMsg(e) {
   }));
   gradeStars.filter(st => st.type !== "volunteer").forEach(st => { const k = starKey(st.parentName); if (seen.has(k)) return; seen.add(k); reqOthers.push(sdWithKid(st.parentName, st.childName)); });
   (attMarks || []).filter(m => m.date === todayISO && m.status === "attended" && Number(m.grade) === g).forEach(m => { const k = starKey(m.parentName); if (seen.has(k)) return; seen.add(k); reqOthers.push(sdWithKid(m.parentName, "")); });
-  if (attAllNoShow(e) && !myNoShow) lines.push("Sorry we missed our scheduled families today. 🙏 We hope everyone is doing well and we look forward to seeing you soon. 💙");
-  if (reqOthers.length) lines.push("Thank you also " + sdNames(reqOthers) + " for participating today. 💙");
+  if (attAllNoShow(e) && !myNoShow) lines.push(vL("Sorry we missed our scheduled families today. 🙏 We hope everyone is doing well and we look forward to seeing you soon. 💙", "ሎሚ ዝተመደቡ ስድራቤታት ስለዘይመጹ ተጸሊእናዮም። 🙏 ኩሉ ሰብ ብሰላም ከም ዘሎ ንውከል፣ ቀልጢፍና ክንራኸብ ንጽበ። 💙"));
+  if (reqOthers.length) lines.push(vL("Thank you also " + sdNames(reqOthers) + " for participating today. 💙", sdNames(reqOthers) + "፣ ሎሚ ብምስታፍኩም ብተወሳኺ የቐንየልና። 💙"));
   // other parents who volunteered today
   const vols = [];
   gradeStars.filter(st => st.type === "volunteer").forEach(st => { const k = starKey(st.parentName); if (k === myKey || seen.has(k)) return; seen.add(k); vols.push(sdWithKid(st.parentName, st.childName)); });
-  if (vols.length) lines.push("🙌 A special thank you to " + sdNames(vols) + " for volunteering today! ⭐");
+  if (vols.length) lines.push(vL("🙌 A special thank you to " + sdNames(vols) + " for volunteering today! ⭐", "🙌 ብፍሉይ " + sdNames(vols) + "፣ ሎሚ ብፍቓደኛነት ስለዝተሳተፍኩም ብጣዕሚ የቐንየልና! ⭐"));
   let nextLine;
   if (next) {
     const who = next.parents.map(p => { const kid = sdChildOf(p.name); return p.name + "'s turn" + (kid ? ", representing " + kid : ""); });
-    nextLine = (missed ? "As a reminder, next week is " : "Next week it will be ") + who.join(", and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!");
+    const whoTi = next.parents.map(p => { const kid = sdChildOf(p.name); return "ተራ " + p.name + (kid ? " (ወላዲ ናይ " + kid + ")" : ""); });
+    nextLine = vL((missed ? "As a reminder, next week is " : "Next week it will be ") + who.join(", and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), (missed ? "ከም ምዝኽኻር፣ ሰንበት ዝመጽእ " : "ሰንበት ዝመጽእ ") + whoTi.join(" ከምኡውን ") + " እዩ። " + (missed ? "ክንራኸብ ተስፋ ንገብር!" : "ኩላትኩም ዳግም ክንራኸብ ንጽበ!"));
   } else {
     const nf = (function () { try { const w = (schedPlan ? schedPlan.weeks : []).filter(x => x.date > todayISO && x.type !== "noclass").sort((a, b) => a.date.localeCompare(b.date))[0]; return w ? [schedFam(w.a), schedFam(w.b)].filter(Boolean) : []; } catch (x) { return []; } })();
-    nextLine = nf.length ? (missed ? "As a reminder, next week is " : "Next week it will be ") + nf.map(f => f.parent + "'s turn").join(" and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!") : "Next week's schedule will be shared soon. We look forward to seeing everyone again!";
+    nextLine = nf.length ? vL((missed ? "As a reminder, next week is " : "Next week it will be ") + nf.map(f => f.parent + "'s turn").join(" and ") + ". " + (missed ? "We hope to see you then!" : "We look forward to seeing everyone again!"), (missed ? "ከም ምዝኽኻር፣ ሰንበት ዝመጽእ " : "ሰንበት ዝመጽእ ") + nf.map(f => "ተራ " + f.parent).join(" ከምኡውን ") + " እዩ። " + (missed ? "ክንራኸብ ተስፋ ንገብር!" : "ኩላትኩም ዳግም ክንራኸብ ንጽበ!")) : vL("Next week's schedule will be shared soon. We look forward to seeing everyone again!", "መደብ ናይ ዝመጽእ ሰንበት ብቕልጡፍ ክንሕብር ኢና። ኩላትኩም ዳግም ክንራኸብ ንጽበ!");
   }
-  return "Hello " + me + " 🙏\n\n" + lines.join("\n\n") + "\n\n" + nextLine;
+  return vL("Hello ", "ሰላም ") + me + " 🙏\n\n" + lines.join("\n\n") + "\n\n" + nextLine;
 }
 // ── Image card for Viber ──
 function sdRoundRect(ctx, x, y, w, h, r) {
@@ -7501,10 +7519,10 @@ async function sdRenderCard() {
 }
 async function sdDrawCard(cv, text, grade, mood) {
   const RED = mood === "noshow";
-  try { await document.fonts.load("700 40px Nunito"); await document.fonts.load("900 70px Nunito"); } catch (x) {}
+  try { await document.fonts.load("700 40px Nunito"); await document.fonts.load("900 70px Nunito"); await document.fonts.load("700 40px 'Noto Sans Ethiopic'", "ሰላም"); await document.fonts.load("900 50px 'Noto Sans Ethiopic'", "ሰላም"); } catch (x) {}
   const W = 1080, M = 64, PAD = 56, bodyW = W - 2 * M - 2 * PAD;
   const meas = document.createElement("canvas").getContext("2d");
-  const FONT = "Nunito, 'Segoe UI', sans-serif";
+  const FONT = "Nunito, 'Noto Sans Ethiopic', 'Noto Serif Ethiopic', 'Segoe UI', sans-serif";
   const paras = String(text || "").split("\n");
   const items = [];
   let bodyH = 0;
@@ -7528,10 +7546,11 @@ async function sdDrawCard(cv, text, grade, mood) {
   ctx.fillStyle = "rgba(255,255,255,0.55)"; ctx.font = "34px " + FONT;
   [[90, 80], [980, 90], [1000, 420], [60, 520], [980, H - 330], [70, H - 90], [520, H - 60]].forEach(p => ctx.fillText("✦", p[0], p[1]));
   ctx.textAlign = "center"; ctx.fillStyle = "#ffffff";
-  ctx.font = "900 64px " + FONT; ctx.fillText("Sunday School", W / 2, 130);
+  ctx.font = "900 64px " + FONT; ctx.fillText(vL("Sunday School", "ሰንበት ትምህርቲ"), W / 2, 130);
   const now = getMockNow(), days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   ctx.font = "700 40px " + FONT; ctx.fillStyle = RED ? "#fecaca" : "#ffe08a";
-  ctx.fillText((grade ? "Grade " + grade + " · " : "") + days[now.getDay()] + ", " + mons[now.getMonth()] + " " + now.getDate(), W / 2, 200);
+  const daysTi = ["ሰንበት","ሰኑይ","ሰሉስ","ረቡዕ","ሓሙስ","ዓርቢ","ቀዳም"];
+  ctx.fillText((grade ? vL("Grade ", "ክፍሊ ") + grade + " · " : "") + vL(days[now.getDay()], daysTi[now.getDay()]) + ", " + mons[now.getMonth()] + " " + now.getDate(), W / 2, 200);
   ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
   ctx.fillStyle = "#ffffff"; sdRoundRect(ctx, M, cardTop, W - 2 * M, cardH, 44); ctx.fill();
   ctx.shadowColor = "transparent";
@@ -7545,7 +7564,7 @@ async function sdDrawCard(cv, text, grade, mood) {
     it.lines.forEach(l => { y += it.lh; ctx.fillText(l, M + PAD, y - (it.lh - (it.head ? 50 : 42)) / 2 - 6); });
   });
   ctx.textAlign = "center"; ctx.fillStyle = "#ffffff"; ctx.font = "800 38px " + FONT;
-  ctx.fillText(RED ? "🙏 With love and respect from our Sunday School family" : "💙 With love from our Sunday School family", W / 2, H - 80);
+  ctx.fillText(RED ? vL("🙏 With love and respect from our Sunday School family", "🙏 ብፍቕርን ብኽብሪን ካብ ስድራቤት ሰንበት ትምህርትና") : vL("💙 With love from our Sunday School family", "💙 ብፍቕሪ ካብ ስድራቤት ሰንበት ትምህርትና"), W / 2, H - 80);
 }
 function cvBlob(id) { return new Promise(res => document.getElementById(id).toBlob(res, "image/png")); }
 async function cvShare(id) {
@@ -7799,6 +7818,12 @@ async function starGive(idx) {
 function starCardText(star) {
   const n = starCount(star.parentName).yr;
   const kid = star.childName;
+  if (vLang() === "ti") {
+    const bodyTi = star.type === "volunteer"
+      ? "🙌 " + star.parentName + "፣ ካብ ዝተመደበልኩም ተራ ወጻኢ ሎሚ ብፍቓደኛነት ስለዝተሳተፍኩም የቐንየልና! ተወሳኺ ሓገዝኩምን ንኣገልግሎት ዘለኩም ልብን ብጣዕሚ ነኽብሮ። 💙"
+      : star.parentName + (kid ? " (ወላዲ ናይ " + kid + ")" : "") + "፣ ሎሚ ምሳና ብምዃንኩም የቐንየልና! ተሳትፎኹምን ተወፋይነትኩምን ብጣዕሚ ነኽብሮ። 💙";
+    return "⭐ ኮኾብ ናይ ሎሚ! ⭐\n\n" + bodyTi + "\n\n🌟 ኣብዚ ዓመተ ትምህርቲ " + n + " ኮኾብ" + (star.type === "volunteer" ? " — ብፍቓደኛነት ዝተረኽበ!" : "!");
+  }
   const body = star.type === "volunteer"
     ? "🙌 Thank you " + star.parentName + " for also volunteering today, outside of your scheduled turn! We truly appreciate your extra help and heart for serving. 💙"
     : "Thank you " + star.parentName + " for joining us today" + (kid ? " (" + kid + "'s parent)" : "") + "! We really appreciate your participation and commitment. 💙";
