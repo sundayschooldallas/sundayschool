@@ -3482,6 +3482,62 @@ function showAdminTab(tab) {
   }
 }
 
+// ══ LESSON PLAN DOWNLOAD (PDF) ═══════════════════════════════════════
+async function lpDownloadPdf(grade) {
+  const plan = getLessonPlanForGrade(grade);
+  if (!plan.length) { showToast("No lesson plan saved for Grade " + grade + " yet."); return; }
+  showToast("Building PDF…");
+  let JsPDF;
+  try { JsPDF = await spPdfLoadLib(); } catch (e) { showToast("Could not load the PDF tool. Check your internet."); return; }
+  const doc = new JsPDF({ unit: "pt", format: "letter" });
+  const W = 612, H = 792, M = 46, CW = W - M * 2;
+  let y = 0, page = 0;
+  const C = spPdfClean;
+  function header() {
+    page++;
+    doc.setFillColor(59, 47, 143); doc.rect(0, 0, W, 54, "F");
+    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+    doc.text("Grade " + grade + " Sunday School Lesson Plan", M, 34);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.text("Page " + page, W - M, 34, { align: "right" });
+    y = 78;
+  }
+  function need(h) { if (y + h > H - 46) { doc.addPage(); header(); } }
+  function para(label, txt) {
+    txt = C(txt); if (!txt) return;
+    doc.setFontSize(10);
+    const lines = doc.splitTextToSize(txt, CW - 12 - (label ? 62 : 0));
+    need(lines.length * 13 + 4);
+    if (label) { doc.setFont("helvetica", "bold"); doc.setTextColor(92, 74, 199); doc.text(label, M + 12, y); }
+    doc.setFont("helvetica", "normal"); doc.setTextColor(40, 40, 60);
+    doc.text(lines, M + 12 + (label ? 62 : 0), y);
+    y += lines.length * 13 + 4;
+  }
+  header();
+  let lastQ = null;
+  plan.forEach(w => {
+    if (w.quarter && w.quarter !== lastQ) {
+      lastQ = w.quarter; need(40);
+      doc.setFillColor(237, 233, 254); doc.rect(M, y - 12, CW, 22, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(59, 47, 143);
+      doc.text(C(w.quarter), M + 8, y + 3); y += 26;
+    }
+    need(60);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.setTextColor(10, 61, 69);
+    const t = doc.splitTextToSize("Week " + w.week + " - " + (C(w.topic) || "(untitled)"), CW);
+    doc.text(t, M, y); y += t.length * 15;
+    if (w.scripture) { doc.setFont("helvetica", "italic"); doc.setFontSize(10); doc.setTextColor(13, 122, 138); doc.text(doc.splitTextToSize(C(w.scripture), CW), M + 12, y); y += 14; }
+    para("Focus:", w.focus); para("Objective:", w.objective); para("Activity:", w.activity); para("Discussion:", w.discussion);
+    y += 8;
+  });
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(140, 140, 160); doc.text("Grade " + grade + " Lesson Plan  |  Ministry use", M, H - 24); }
+  doc.save("Grade" + grade + "_Lesson_Plan.pdf");
+}
+function lpDownloadBtn(grade, dark) {
+  return `<button onclick="lpDownloadPdf(${grade})" style="width:100%;padding:11px;margin-bottom:10px;background:${dark ? "linear-gradient(135deg,#6366f1,#06b6d4)" : "linear-gradient(135deg,#3b2f8f,#5c4ac7)"};border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:900;color:white;cursor:pointer;">⬇️ Download Grade ${grade} Lesson Plan (PDF)</button>`;
+}
+
 // ── LESSON PLAN VIEWER (grade admin / teacher dashboard, read-only) ──────
 function renderLessonPlanViewerTab() {
   const el = document.getElementById("tabLessonContent");
@@ -3522,7 +3578,7 @@ function renderLessonPlanViewerTab() {
         </div>
       </div>`).join("");
 
-    return todayHtml + `<div style="font-size:12px;font-weight:800;color:#0a5260;margin:14px 0 8px;">📚 Full Year Plan</div>` + fullListHtml;
+    return lpDownloadBtn(grade, false) + todayHtml + `<div style="font-size:12px;font-weight:800;color:#0a5260;margin:14px 0 8px;">📚 Full Year Plan</div>` + fullListHtml;
   }
 
   if (isSuperOrAllAdmin) {
@@ -4147,6 +4203,7 @@ function renderLessonPlanEditor(grade) {
   const nextWeekNum = plan.length ? Math.max(...plan.map(w => Number(w.week))) + 1 : 1;
 
   body.innerHTML = `
+    ${lpDownloadBtn(grade, true)}
     <div style="max-height:480px;overflow-y:auto;margin-bottom:10px;">${rowsHtml}</div>
     <button onclick="addLessonPlanWeek(${grade}, ${nextWeekNum})" style="width:100%;padding:11px;background:rgba(255,255,255,0.1);border:1.5px dashed rgba(255,255,255,0.3);border-radius:10px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;color:white;cursor:pointer;margin-bottom:8px;">➕ Add Week ${nextWeekNum}</button>
     <button onclick="handleReloadStarterTemplate(${grade})" style="width:100%;padding:9px;background:rgba(255,255,255,0.06);border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);cursor:pointer;margin-bottom:8px;">↻ Replace with Starter Template</button>
